@@ -1,0 +1,9 @@
+.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+html{scroll-behavior:auto}
+    body{background:#F6FBF3}
+    body.is-splash{background:#005F32}
+    .screen.hidden{display:none}
+    @media (min-width:480px){
+      body:not(.is-splash){background:#D6DBD4}
+      .screen > :first-child{box-shadow:0 0 40px rgba(0,0,0,.14)}
+    }

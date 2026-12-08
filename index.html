@@ -1,0 +1,1384 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIMPEL PKL — RSUD Margono Soekarjo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@600;700&amp;family=Radio+Canada+Big:wght@400;500;600&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+<section class="screen hidden" data-screen="splash">
+
+  <div id="splash-root" class="relative min-h-[884px] w-full max-w-[390px] mx-auto bg-light-primary flex flex-col justify-center px-gutter-lg py-section overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Subtle institutional emblem watermark -->
+    <div aria-hidden="true" class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full border-[28px] border-light-primary-container opacity-40"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute -bottom-28 -left-20 w-80 h-80 rounded-full border-[24px] border-light-primary-container opacity-30"></div>
+
+    <!-- Center Hero: RSUD Logo + Identity -->
+    <main class="relative z-10 flex flex-col items-center text-center gap-gutter-lg my-auto">
+      <div class="relative flex items-center justify-center p-3 rounded-full bg-light-surface-container-lowest shadow-lg ring-4 ring-accent">
+        <img data-logo src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Logo RSUD Prof. Dr. Margono Soekarjo" class="w-32 h-32 object-contain">
+      </div>
+
+      <div class="flex flex-col items-center gap-gutter-xs">
+        <span class="px-gutter-md py-1 rounded-full bg-accent text-light-on-secondary-container text-label-md">
+          SIMPEL PKL
+        </span>
+        <h1 class="font-headline text-display-lg-mobile text-light-on-primary text-balance mt-gutter-xs">
+          RSUD Prof. Dr. Margono Soekarjo
+        </h1>
+      </div>
+
+      <p class="text-body-md text-light-inverse-primary text-pretty">
+        Sistem Informasi Monitoring Siswa PKL
+      </p>
+    </main>
+
+  </div>
+
+</section>
+
+<section class="screen hidden" data-screen="login">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-light-surface flex flex-col justify-between px-page-margin py-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Hospital Identity Header -->
+    <header class="flex flex-col items-center text-center gap-gutter-sm pt-gutter-lg">
+      <div class="p-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+        <img data-logo src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Logo RSUD Prof. Dr. Margono Soekarjo" class="w-20 h-20 object-contain">
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="text-label-md text-light-primary uppercase tracking-wide">SIMPEL PKL</span>
+        <h1 class="font-headline text-headline-lg text-light-on-surface text-balance">
+          Selamat Datang Kembali
+        </h1>
+        <p class="text-body-md text-light-on-surface-variant text-pretty">
+          RSUD Prof. Dr. Margono Soekarjo Purwokerto
+        </p>
+      </div>
+    </header>
+
+    <!-- Login Form Card -->
+    <main class="my-gutter-xl">
+      <form id="login-form" novalidate class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+        <!-- Validation Alert Banner (hidden by default) -->
+        <div id="login-alert" role="alert" class="hidden rounded-md bg-light-error-container text-light-on-error-container p-gutter-md flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">error</span>
+          <span id="login-alert-text" class="text-body-sm">Mohon lengkapi username/email dan kata sandi Anda.</span>
+        </div>
+
+        <!-- Username / Email Field -->
+        <!-- COMPONENT: input-field-icon -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="w-full flex flex-col gap-gutter-xs">
+          <span class="text-label-md text-light-on-surface">Username atau Email</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-[20px]">person</span>
+            <input id="login-username" type="email" value="siti.rahma@smkkesehatan.sch.id" placeholder="nama.siswa@smk.sch.id" inputmode="email" required class="w-full min-h-[48px] pl-10 pr-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+          <span id="username-hint" class="text-body-sm text-light-on-surface-variant">Gunakan email terdaftar atau ID PKL-2026-0001.</span>
+        </label>
+
+        <!-- Password Field with Toggle -->
+        <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="w-full flex flex-col gap-gutter-xs">
+          <span class="text-label-md text-light-on-surface">Kata Sandi</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-[20px]">lock</span>
+            <input id="login-password" type="password" value="margono2026" placeholder="Masukkan kata sandi" autocomplete="current-password" required class="w-full min-h-[48px] pl-10 pr-12 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <button id="toggle-password" type="button" aria-label="Lihat kata sandi" onclick="togglePasswordVisibility()" class="absolute right-1.5 inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low transition-colors">
+              <span id="eye-icon" class="material-symbols-outlined text-[20px]">visibility</span>
+            </button>
+          </div>
+        </label>
+
+        <!-- Role Indicator Pill -->
+        <div class="flex items-center justify-between text-body-sm text-light-on-surface-variant">
+          <label class="inline-flex items-center gap-gutter-sm cursor-pointer min-h-[36px]">
+            <input type="checkbox" checked class="rounded-sm border-light-outline text-light-primary focus:ring-light-primary">
+            <span>Ingat perangkat ini</span>
+          </label>
+          <a href="#lupa-sandi" onclick="showForgotNotice(event)" class="text-light-primary font-semibold hover:underline">
+            <span>Lupa sandi?</span>
+          </a>
+        </div>
+
+        <!-- Verifikasi Geser (Slide to Verify) -->
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="text-label-md text-light-on-surface">Verifikasi Keamanan</span>
+            <span id="slide-status-badge" class="text-label-sm text-light-on-surface-variant">Belum terverifikasi</span>
+          </div>
+          <div id="slide-track" class="relative w-full h-12 rounded-md bg-light-surface-container-low border border-light-outline-variant overflow-hidden select-none flex items-center">
+            <div id="slide-fill" class="absolute inset-y-0 left-0 bg-success-container transition-none" style="width: 0%;"></div>
+            <span id="slide-label" class="relative z-10 w-full text-center text-body-sm text-light-on-surface-variant pointer-events-none pl-10 pr-gutter-sm">
+              Geser ke kanan untuk verifikasi
+            </span>
+            <div id="slide-thumb" class="absolute left-1 top-1 bottom-1 w-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center shadow-sm pointer-events-none z-10">
+              <span id="slide-thumb-icon" class="material-symbols-outlined text-[20px]">double_arrow</span>
+            </div>
+            <input id="slide-range" type="range" min="0" max="100" value="0" aria-label="Geser ke kanan untuk verifikasi" class="absolute inset-0 w-full h-full opacity-0 cursor-grab active:cursor-grabbing z-20">
+          </div>
+        </div>
+
+        <!-- Primary Login Button -->
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center min-h-[48px] px-gutter-xl py-gutter-md rounded-md bg-light-primary text-light-on-primary font-body transition-colors duration-state-change ease-state-change hover:bg-light-primary-container active:scale-[0.98]">
+          <span class="text-label-lg">Masuk ke SIMPEL PKL</span>
+        </button>
+
+        <!-- Registration Link -->
+        <div class="pt-gutter-sm border-t border-light-outline-variant text-center">
+          <p class="text-body-md text-light-on-surface-variant">
+            Siswa PKL baru?
+            <a href="#register" class="text-light-primary font-semibold hover:underline ml-1">
+              Registrasi Akun PKL
+            </a>
+          </p>
+        </div>
+      </form>
+    </main>
+
+    <!-- Bottom Institutional Footer -->
+    <footer class="text-center pb-gutter-sm">
+      <p class="text-body-sm text-light-on-surface-variant">
+        Bagian Pendidikan &amp; Pelatihan (DIKLAT) • RSUD Prof. Dr. Margono Soekarjo
+      </p>
+    </footer>
+  </div>
+
+  
+
+
+
+</section>
+
+<section class="screen hidden" data-screen="register">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Task Flow Header -->
+    <header class="sticky top-0 z-30 bg-light-primary text-light-on-primary px-page-margin py-gutter-md flex items-center justify-between border-b border-light-primary-container">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="#login" aria-label="Kembali ke Login" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary hover:opacity-90 transition-opacity">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 class="font-title text-title-md text-light-on-primary leading-tight">Registrasi Akun PKL</h1>
+          <span class="text-body-sm text-light-inverse-primary">RSUD Prof. Dr. Margono Soekarjo</span>
+        </div>
+      </div>
+
+      <img data-logo src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Logo RSUD Prof. Dr. Margono Soekarjo" class="w-9 h-9 rounded-full bg-light-surface-container-lowest p-0.5 object-contain shrink-0">
+    </header>
+
+    <!-- Main Registration Form -->
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Auto Student ID Banner -->
+      <section class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div>
+          <span class="text-body-sm text-light-on-surface-variant">ID Siswa Otomatis</span>
+          <p class="font-mono text-mono-md text-light-primary tabular-nums">PKL-2026-0002</p>
+        </div>
+        <span class="px-gutter-md py-1 rounded-full bg-success-container text-on-success-container text-label-sm">Siap Daftar</span>
+      </section>
+
+      <form id="register-form" novalidate class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+
+        <!-- Validation / Success Feedback -->
+        <div id="reg-alert" role="alert" class="hidden rounded-md p-gutter-md flex items-start gap-gutter-sm">
+          <span id="reg-alert-icon" class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">error</span>
+          <span id="reg-alert-text" class="text-body-sm"></span>
+        </div>
+
+        <!-- Nama Lengkap -->
+        <label class="w-full flex flex-col gap-gutter-xs">
+          <span class="text-label-md text-light-on-surface">Nama Lengkap</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-[20px]">person</span>
+            <input id="reg-name" type="text" required placeholder="Contoh: Siti Rahmawati" class="w-full min-h-[48px] pl-10 pr-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+        </label>
+
+        <!-- NISN & Data Induk -->
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="w-full flex flex-col gap-gutter-xs">
+            <span class="text-label-md text-light-on-surface">ID NISN</span>
+            <input id="reg-nisn" type="text" inputmode="numeric" required placeholder="Contoh: 0081234567" class="w-full min-h-[48px] px-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+
+          <label class="w-full flex flex-col gap-gutter-xs">
+            <span class="text-label-md text-light-on-surface">Data Induk (NIS)</span>
+            <input id="reg-induk" type="text" inputmode="numeric" required placeholder="Contoh: 20241045" class="w-full min-h-[48px] px-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+        </div>
+
+        <!-- No. HP / WhatsApp -->
+        <label class="w-full flex flex-col gap-gutter-xs">
+          <span class="text-label-md text-light-on-surface">No. HP / WhatsApp</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-[20px]">phone</span>
+            <input id="reg-phone" type="tel" inputmode="tel" required placeholder="Contoh: 081234567890" class="w-full min-h-[48px] pl-10 pr-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+        </label>
+
+        <!-- Alamat Lengkap -->
+        <label class="w-full flex flex-col gap-gutter-xs">
+          <span class="text-label-md text-light-on-surface">Alamat</span>
+          <textarea id="reg-address" rows="2" required placeholder="Contoh: Jl. Dr. Gumbreg No. 1, Purwokerto" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary resize-none"></textarea>
+        </label>
+
+        <!-- Asal Sekolah / Instansi -->
+        <label class="w-full flex flex-col gap-gutter-xs">
+          <span class="text-label-md text-light-on-surface">Asal Sekolah / Instansi</span>
+          <input id="reg-school" type="text" required placeholder="Contoh: SMK Kesehatan Bhakti Husada" class="w-full min-h-[48px] px-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+
+        <!-- Jurusan -->
+        <label class="w-full flex flex-col gap-gutter-xs">
+          <span class="text-label-md text-light-on-surface">Jurusan</span>
+          <input id="reg-major" type="text" required placeholder="Contoh: Farmasi Klinis / Keperawatan" class="w-full min-h-[48px] px-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+
+        <!-- Unit Penempatan -->
+        <label class="w-full flex flex-col gap-gutter-xs">
+          <span class="text-label-md text-light-on-surface">Unit Penempatan</span>
+          <input id="reg-unit" type="text" required placeholder="Contoh: Instalasi Farmasi / Laboratorium Klinik" class="w-full min-h-[48px] px-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+
+        <!-- Periode PKL -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="text-label-md text-light-on-surface">Periode PKL</span>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-0.5">
+              <span class="text-body-sm text-light-on-surface-variant">Mulai</span>
+              <input id="reg-start" type="date" value="2026-10-01" required class="w-full min-h-[48px] px-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+            <label class="flex flex-col gap-0.5">
+              <span class="text-body-sm text-light-on-surface-variant">Selesai</span>
+              <input id="reg-end" type="date" value="2026-12-31" required class="w-full min-h-[48px] px-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+          </div>
+        </div>
+
+        <!-- Email Akun -->
+        <label class="w-full flex flex-col gap-gutter-xs">
+          <span class="text-label-md text-light-on-surface">Email Akun</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-[20px]">mail</span>
+            <input id="reg-email" type="email" inputmode="email" required placeholder="nama.siswa@smk.sch.id" class="w-full min-h-[48px] pl-10 pr-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+        </label>
+
+        <!-- Buat Password -->
+        <div class="w-full flex flex-col gap-gutter-xs">
+          <label class="w-full flex flex-col gap-gutter-xs">
+            <span class="text-label-md text-light-on-surface">Buat Password</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-[20px]">lock</span>
+              <input id="reg-password" type="password" autocomplete="new-password" required placeholder="Min. 6 karakter (huruf besar &amp; kecil)" oninput="checkPasswordRules()" class="w-full min-h-[48px] pl-10 pr-12 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <button id="toggle-reg-pass" type="button" aria-label="Lihat password" onclick="toggleRegPassword()" class="absolute right-1.5 inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low transition-colors">
+                <span id="reg-eye-icon" class="material-symbols-outlined text-[20px]">visibility</span>
+              </button>
+            </div>
+          </label>
+          <div class="flex flex-wrap gap-gutter-xs pt-0.5">
+            <span id="rule-len" class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant text-label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">radio_button_unchecked</span>
+              <span>Min. 6 karakter</span>
+            </span>
+            <span id="rule-upper" class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant text-label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">radio_button_unchecked</span>
+              <span>Huruf besar (A-Z)</span>
+            </span>
+            <span id="rule-lower" class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant text-label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">radio_button_unchecked</span>
+              <span>Huruf kecil (a-z)</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Submit Registration -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center min-h-[48px] px-gutter-xl py-gutter-md mt-gutter-xs rounded-md bg-light-primary text-light-on-primary font-body transition-colors duration-state-change ease-state-change hover:bg-light-primary-container active:scale-[0.98]">
+          <span class="text-label-lg">Daftar Akun PKL</span>
+        </button>
+
+        <p class="text-body-sm text-light-on-surface-variant text-center">
+          Sudah memiliki akun?
+          <a href="#login" class="text-light-primary font-semibold hover:underline ml-1">Masuk di sini</a>
+        </p>
+      </form>
+    </main>
+  </div>
+
+  
+
+
+
+</section>
+
+<section class="screen hidden" data-screen="dashboard">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared Mobile Top App Bar -->
+    <header class="sticky top-0 z-30 bg-light-primary text-light-on-primary px-page-margin py-gutter-md flex items-center justify-between border-b border-light-primary-container">
+      <div class="flex items-center gap-gutter-md">
+        <img data-logo src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Logo RSUD Prof. Dr. Margono Soekarjo" class="w-10 h-10 rounded-full bg-light-surface-container-lowest p-0.5 object-contain shrink-0">
+        <div class="flex flex-col">
+          <span class="font-title text-title-md text-light-on-primary leading-tight">SIMPEL PKL</span>
+          <span class="text-body-sm text-light-inverse-primary">RSUD Margono Soekarjo</span>
+        </div>
+      </div>
+
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Lihat notifikasi" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-primary-container text-light-on-primary hover:opacity-90 transition-opacity">
+        <span class="material-symbols-outlined text-[22px]">notifications</span>
+        <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-accent text-light-on-secondary-container tabular-nums">
+          <span class="text-label-sm">2</span>
+        </span>
+      </button>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Student Identity Hero Card -->
+      <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <img data-avatar src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Foto profil Siti Rahmawati" class="w-16 h-16 rounded-full object-cover border-2 border-light-primary shrink-0">
+          <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h1 class="font-headline text-headline-md text-light-on-surface truncate">Siti Rahmawati</h1>
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container shrink-0">
+                <span class="text-label-sm">Aktif PKL</span>
+              </span>
+            </div>
+            <span class="font-mono text-mono-sm text-light-primary tabular-nums">PKL-2026-0001</span>
+            <span class="text-body-sm text-light-on-surface-variant truncate">SMK Kesehatan Bhakti Husada</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+          <div class="rounded-md bg-light-surface-container-low p-gutter-sm flex flex-col">
+            <span class="text-label-sm text-light-on-surface-variant">Unit Penempatan</span>
+            <span class="text-label-lg text-light-on-surface">Instalasi Farmasi</span>
+          </div>
+          <div class="rounded-md bg-light-surface-container-low p-gutter-sm flex flex-col">
+            <span class="text-label-sm text-light-on-surface-variant">Pembimbing Lapangan</span>
+            <span class="text-label-lg text-light-on-surface">Apt. Budi Santoso</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Today's Quick Attendance Status -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-title text-title-md text-light-on-surface">Ringkasan Kehadiran</h2>
+            <p class="text-body-sm text-light-on-surface-variant">Minggu, 06 Des 2026 • Shift Pagi</p>
+          </div>
+          <span class="inline-flex items-center gap-1 px-gutter-md py-1 rounded-full bg-success-container text-on-success-container">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+            <span class="text-label-sm">Hadir</span>
+          </span>
+        </header>
+
+        <div class="grid grid-cols-3 gap-gutter-sm text-center">
+          <div class="rounded-md bg-light-surface-container-low p-gutter-sm">
+            <p class="font-headline text-headline-md text-light-primary tabular-nums">18</p>
+            <p class="text-body-sm text-light-on-surface-variant">Hadir</p>
+          </div>
+          <div class="rounded-md bg-light-surface-container-low p-gutter-sm">
+            <p class="font-headline text-headline-md text-warning tabular-nums">1</p>
+            <p class="text-body-sm text-light-on-surface-variant">Izin/Sakit</p>
+          </div>
+          <div class="rounded-md bg-light-surface-container-low p-gutter-sm">
+            <p class="font-headline text-headline-md text-light-on-surface tabular-nums">95%</p>
+            <p class="text-body-sm text-light-on-surface-variant">Kehadiran</p>
+          </div>
+        </div>
+
+        <footer class="grid grid-cols-2 gap-gutter-sm">
+          <a href="#absensi" class="inline-flex items-center justify-center gap-1 min-h-[48px] px-gutter-md rounded-md bg-light-primary text-light-on-primary text-label-lg hover:bg-light-primary-container transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+            <span>Absen Masuk</span>
+          </a>
+          <a href="#catatan" class="inline-flex items-center justify-center gap-1 min-h-[48px] px-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-primary text-label-lg hover:bg-light-surface-variant transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+            <span>Isi Catatan</span>
+          </a>
+        </footer>
+      </article>
+
+      <!-- Latest Activity Card -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-light-on-surface">Kegiatan Terakhir</h2>
+          <a href="#catatan" class="text-label-md text-light-primary hover:underline">Lihat semua</a>
+        </div>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h3 class="font-title text-title-md text-light-on-surface">Verifikasi Etiket Obat Rawat Jalan</h3>
+              <p class="text-body-sm text-light-on-surface-variant">Instalasi Farmasi • 05 Des 2026</p>
+            </div>
+            <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container shrink-0">
+              <span class="text-label-sm">Disetujui</span>
+            </span>
+          </header>
+          <p class="text-body-md text-light-on-surface-variant text-pretty">
+            Membantu pengecekan ulang kesesuaian dosis dan penataan stok obat harian di loket farmasi 2.
+          </p>
+        </article>
+      </section>
+
+      <!-- Supervisor Announcement -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-md text-light-on-surface">Pengumuman Pembimbing</h2>
+        <div data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="w-full rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+          <header class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-primary text-[20px]" aria-hidden="true">campaign</span>
+            <div>
+              <h3 class="font-title text-title-md text-light-on-surface">Evaluasi Tengah Periode PKL</h3>
+              <p class="text-body-sm text-light-on-surface-variant">Diklat RSUD Margono • 2 jam lalu</p>
+            </div>
+          </header>
+          <p class="text-body-md text-light-on-surface-variant text-pretty">
+            Seluruh siswa PKL wajib melengkapi catatan kegiatan minggu ke-3 sebelum Senin pukul 09:00 WIB.
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Android Bottom Navigation Bar (4 Tabs) -->
+    <nav aria-label="Navigasi utama" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-1.5">
+      <div class="grid grid-cols-4 items-center">
+        <a href="#dashboard" aria-current="page" class="flex flex-col items-center justify-center min-h-[52px] gap-0.5 text-light-primary">
+          <span class="px-gutter-md py-0.5 rounded-full bg-light-surface-variant">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">home</span>
+          </span>
+          <span class="text-label-sm font-semibold">Beranda</span>
+        </a>
+
+        <a href="#absensi" class="flex flex-col items-center justify-center min-h-[52px] gap-0.5 text-light-on-surface-variant hover:text-light-primary transition-colors">
+          <span class="px-gutter-md py-0.5 rounded-full">
+            <span class="material-symbols-outlined text-[22px]">fingerprint</span>
+          </span>
+          <span class="text-label-sm">Absensi</span>
+        </a>
+
+        <a href="#catatan" class="flex flex-col items-center justify-center min-h-[52px] gap-0.5 text-light-on-surface-variant hover:text-light-primary transition-colors">
+          <span class="px-gutter-md py-0.5 rounded-full">
+            <span class="material-symbols-outlined text-[22px]">edit_note</span>
+          </span>
+          <span class="text-label-sm">Catatan</span>
+        </a>
+
+        <a href="#profil" class="flex flex-col items-center justify-center min-h-[52px] gap-0.5 text-light-on-surface-variant hover:text-light-primary transition-colors">
+          <span class="px-gutter-md py-0.5 rounded-full">
+            <span class="material-symbols-outlined text-[22px]">person</span>
+          </span>
+          <span class="text-label-sm">Profil</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+
+
+</section>
+
+<section class="screen hidden" data-screen="absensi">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared Mobile Top App Bar -->
+    <header class="sticky top-0 z-30 bg-light-primary text-light-on-primary px-page-margin py-gutter-md flex items-center justify-between border-b border-light-primary-container">
+      <div class="flex items-center gap-gutter-md">
+        <img data-logo src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Logo RSUD Prof. Dr. Margono Soekarjo" class="w-10 h-10 rounded-full bg-light-surface-container-lowest p-0.5 object-contain shrink-0">
+        <div class="flex flex-col">
+          <span class="font-title text-title-md text-light-on-primary leading-tight">SIMPEL PKL</span>
+          <span class="text-body-sm text-light-inverse-primary">RSUD Margono Soekarjo</span>
+        </div>
+      </div>
+
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Lihat notifikasi" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-primary-container text-light-on-primary hover:opacity-90 transition-opacity">
+        <span class="material-symbols-outlined text-[22px]">notifications</span>
+        <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-accent text-light-on-secondary-container tabular-nums">
+          <span class="text-label-sm">2</span>
+        </span>
+      </button>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Student Identity Hero Card -->
+      <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <img data-avatar src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Foto profil Siti Rahmawati" class="w-16 h-16 rounded-full object-cover border-2 border-light-primary shrink-0">
+          <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-md text-light-on-surface truncate">Siti Rahmawati</h2>
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container shrink-0">
+                <span class="text-label-sm">Aktif PKL</span>
+              </span>
+            </div>
+            <span class="font-mono text-mono-sm text-light-primary tabular-nums">PKL-2026-0001</span>
+            <span class="text-body-sm text-light-on-surface-variant truncate">SMK Kesehatan Bhakti Husada</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+          <div class="rounded-md bg-light-surface-container-low p-gutter-sm flex flex-col">
+            <span class="text-label-sm text-light-on-surface-variant">Unit Penempatan</span>
+            <span class="text-label-lg text-light-on-surface">Instalasi Farmasi</span>
+          </div>
+          <div class="rounded-md bg-light-surface-container-low p-gutter-sm flex flex-col">
+            <span class="text-label-sm text-light-on-surface-variant">Pembimbing Lapangan</span>
+            <span class="text-label-lg text-light-on-surface">Apt. Budi Santoso</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Date/Time & Check-In/Out Action Card -->
+      <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <span class="text-label-md text-light-primary">Absensi Harian</span>
+            <h1 class="font-headline text-headline-md text-light-on-surface">Minggu, 06 Des 2026</h1>
+          </div>
+          <span id="today-status-badge" class="inline-flex items-center gap-1 px-gutter-md py-1 rounded-full bg-success-container text-on-success-container shrink-0">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+            <span class="text-label-sm">Sudah Masuk</span>
+          </span>
+        </div>
+
+        <!-- Automatic Clock Box -->
+        <div class="rounded-md bg-light-surface-container-low p-gutter-md flex items-center justify-between">
+          <div>
+            <span class="text-body-sm text-light-on-surface-variant">Waktu Sekarang</span>
+            <p id="live-clock" class="font-mono text-headline-lg text-light-on-surface tabular-nums">14:32:10 WIB</p>
+          </div>
+          <div class="text-right">
+            <span class="text-body-sm text-light-on-surface-variant">Jam Masuk</span>
+            <p id="checkin-time" class="font-mono text-mono-md text-light-primary tabular-nums">07:28 WIB</p>
+          </div>
+        </div>
+
+        <!-- Lokasi Absensi (GPS) -->
+        <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-start gap-gutter-sm min-w-0">
+            <span class="material-symbols-outlined text-[20px] text-light-primary shrink-0 mt-0.5" aria-hidden="true">location_on</span>
+            <div class="min-w-0">
+              <div class="flex items-center gap-gutter-xs flex-wrap">
+                <span class="text-label-md text-light-on-surface">Lokasi Absensi</span>
+                <span id="gps-radius-badge" class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm">Dalam Radius (18 m)</span>
+              </div>
+              <p id="gps-location-name" class="text-body-sm text-light-on-surface-variant truncate">RSUD Prof. Dr. Margono Soekarjo</p>
+              <p id="gps-coords" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">-7.4368, 109.2665</p>
+            </div>
+          </div>
+          <button type="button" onclick="refreshLocation()" aria-label="Perbarui lokasi GPS" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant transition-colors shrink-0">
+            <span class="material-symbols-outlined text-[20px]">my_location</span>
+          </button>
+        </div>
+
+        <!-- Check-In / Check-Out Buttons -->
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button id="btn-masuk" type="button" onclick="openFaceIdModal('Masuk')" class="inline-flex items-center justify-center gap-1 min-h-[48px] px-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-primary text-label-lg hover:bg-light-surface-variant active:scale-[0.98] transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+            <span>Absen Masuk</span>
+          </button>
+
+          <button id="btn-pulang" type="button" onclick="openFaceIdModal('Pulang')" class="inline-flex items-center justify-center gap-1 min-h-[48px] px-gutter-md rounded-md bg-light-primary text-light-on-primary text-label-lg hover:bg-light-primary-container active:scale-[0.98] transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+            <span>Absen Pulang</span>
+          </button>
+        </div>
+
+        <!-- Feedback banner when user taps Absen Pulang or Izin -->
+        <div id="absensi-feedback" class="hidden rounded-md bg-success-container text-on-success-container p-gutter-sm flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+          <span id="absensi-feedback-text" class="text-body-sm"></span>
+        </div>
+
+        <!-- Leave / Sick Request Button -->
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="toggleLeaveForm()" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-primary text-label-lg hover:bg-light-surface-variant transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">medical_information</span>
+          <span>Keterangan Izin / Sakit</span>
+        </button>
+
+        <!-- Collapsible Leave/Sick Form -->
+        <form id="leave-form" onsubmit="submitLeave(event)" class="hidden pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="text-label-md text-light-on-surface">Jenis Keterangan</span>
+            <select class="w-full min-h-[44px] rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option>Izin Keperluan Sekolah</option>
+              <option>Sakit (Dengan Surat Dokter)</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="text-label-md text-light-on-surface">Alasan Singkat</span>
+            <input type="text" required placeholder="Contoh: Bimbingan laporan di sekolah" class="w-full min-h-[44px] rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+          <button type="submit" class="min-h-[44px] rounded-md bg-light-primary text-light-on-primary text-label-lg">Kirim Keterangan</button>
+        </form>
+      </section>
+
+      <!-- Attendance Recap -->
+      <section class="grid grid-cols-3 gap-gutter-sm text-center">
+        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
+          <p class="font-headline text-headline-md text-light-primary tabular-nums">18</p>
+          <p class="text-body-sm text-light-on-surface-variant">Hadir</p>
+        </div>
+        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
+          <p class="font-headline text-headline-md text-warning tabular-nums">1</p>
+          <p class="text-body-sm text-light-on-surface-variant">Izin / Sakit</p>
+        </div>
+        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
+          <p class="font-headline text-headline-md text-light-error tabular-nums">0</p>
+          <p class="text-body-sm text-light-on-surface-variant">Alpa</p>
+        </div>
+      </section>
+
+      <!-- Attendance History List -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-md text-light-on-surface">Riwayat Absensi</h2>
+
+        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant divide-y divide-light-outline-variant">
+          <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div>
+              <p class="text-label-lg text-light-on-surface">Sabtu, 05 Des 2026</p>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Masuk 07:25 • Pulang 14:05</p>
+            </div>
+            <span class="px-gutter-md py-1 rounded-full bg-success-container text-on-success-container text-label-sm">Hadir</span>
+          </div>
+
+          <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div>
+              <p class="text-label-lg text-light-on-surface">Jumat, 04 Des 2026</p>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Masuk 07:30 • Pulang 14:12</p>
+            </div>
+            <span class="px-gutter-md py-1 rounded-full bg-success-container text-on-success-container text-label-sm">Hadir</span>
+          </div>
+
+          <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div>
+              <p class="text-label-lg text-light-on-surface">Kamis, 03 Des 2026</p>
+              <p class="text-body-sm text-light-on-surface-variant">Bimbingan PKL di SMK</p>
+            </div>
+            <span class="px-gutter-md py-1 rounded-full bg-warning-container text-on-warning-container text-label-sm">Izin</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Android Bottom Navigation Bar (4 Tabs) -->
+    <nav aria-label="Navigasi utama" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-1.5">
+      <div class="grid grid-cols-4 items-center">
+        <a href="#dashboard" class="flex flex-col items-center justify-center min-h-[52px] gap-0.5 text-light-on-surface-variant hover:text-light-primary transition-colors">
+          <span class="px-gutter-md py-0.5 rounded-full">
+            <span class="material-symbols-outlined text-[22px]">home</span>
+          </span>
+          <span class="text-label-sm">Beranda</span>
+        </a>
+
+        <a href="#absensi" aria-current="page" class="flex flex-col items-center justify-center min-h-[52px] gap-0.5 text-light-primary">
+          <span class="px-gutter-md py-0.5 rounded-full bg-light-surface-variant">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">fingerprint</span>
+          </span>
+          <span class="text-label-sm font-semibold">Absensi</span>
+        </a>
+
+        <a href="#catatan" class="flex flex-col items-center justify-center min-h-[52px] gap-0.5 text-light-on-surface-variant hover:text-light-primary transition-colors">
+          <span class="px-gutter-md py-0.5 rounded-full">
+            <span class="material-symbols-outlined text-[22px]">edit_note</span>
+          </span>
+          <span class="text-label-sm">Catatan</span>
+        </a>
+
+        <a href="#profil" class="flex flex-col items-center justify-center min-h-[52px] gap-0.5 text-light-on-surface-variant hover:text-light-primary transition-colors">
+          <span class="px-gutter-md py-0.5 rounded-full">
+            <span class="material-symbols-outlined text-[22px]">person</span>
+          </span>
+          <span class="text-label-sm">Profil</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- Pop-Up 1: Verifikasi Face ID & Simpan Absensi -->
+  <div id="faceid-modal" role="dialog" aria-modal="true" aria-labelledby="faceid-title" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-light-on-surface/50 px-gutter-lg">
+    <div class="w-full max-w-[340px] rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl shadow-lg flex flex-col items-center text-center gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <span id="faceid-type-badge" class="mx-auto px-gutter-md py-0.5 rounded-full bg-light-surface-variant text-light-primary text-label-md">Absen Masuk</span>
+        <h2 id="faceid-title" class="font-headline text-headline-md text-light-on-surface">Verifikasi Face ID</h2>
+        <p class="text-body-sm text-light-on-surface-variant">Posisikan wajah Anda di dalam bingkai untuk menyimpan absensi.</p>
+      </div>
+
+      <!-- Face ID Scanner Frame -->
+      <div class="relative w-32 h-32 rounded-xl border-2 border-light-primary bg-light-surface-container-low p-1.5 flex items-center justify-center overflow-hidden">
+        <img data-avatar src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Pratinjau wajah Siti Rahmawati" class="w-full h-full object-cover rounded-lg">
+        <div id="faceid-scan-overlay" class="absolute inset-0 flex items-center justify-center bg-light-primary/15">
+          <span id="faceid-icon" class="material-symbols-outlined text-[40px] text-light-on-primary drop-shadow">face</span>
+        </div>
+      </div>
+
+      <!-- Status Indicator -->
+      <div id="faceid-status-box" class="w-full rounded-md bg-light-surface-container-low px-gutter-md py-gutter-sm flex items-center justify-center gap-gutter-sm">
+        <span id="faceid-status-icon" class="material-symbols-outlined text-[18px] text-light-primary">center_focus_strong</span>
+        <span id="faceid-status-text" class="text-label-md text-light-on-surface">Memindai wajah...</span>
+      </div>
+
+      <!-- Optional Notes Field -->
+      <label class="w-full flex flex-col gap-gutter-xs text-left">
+        <span class="text-label-md text-light-on-surface">Catatan <span class="text-light-on-surface-variant font-normal">(Opsional)</span></span>
+        <textarea id="faceid-notes" rows="2" placeholder="Contoh: Shift pagi di Instalasi Farmasi" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary resize-none"></textarea>
+      </label>
+
+      <!-- Action Buttons: Batal & Simpan -->
+      <div class="w-full grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+        <button type="button" onclick="closeFaceIdModal()" class="min-h-[48px] px-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface text-label-lg hover:bg-light-surface-variant transition-colors">
+          <span>Batal</span>
+        </button>
+        <button id="btn-simpan-absen" type="button" onclick="saveAttendance()" class="min-h-[48px] px-gutter-md rounded-md bg-light-primary text-light-on-primary text-label-lg hover:bg-light-primary-container active:scale-[0.98] transition-colors">
+          <span>Simpan</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pop-Up 2: Berhasil Disimpan -->
+  <div id="success-modal" role="dialog" aria-modal="true" aria-labelledby="success-title" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-light-on-surface/50 px-gutter-lg">
+    <div class="w-full max-w-[340px] rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl shadow-lg flex flex-col items-center text-center gap-gutter-md">
+      <div class="w-16 h-16 rounded-full bg-success-container text-on-success-container flex items-center justify-center">
+        <span class="material-symbols-outlined text-[36px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h2 id="success-title" class="font-headline text-headline-md text-light-on-surface">Berhasil Disimpan</h2>
+        <p id="success-detail" class="text-body-md text-light-on-surface-variant">Data absensi dengan verifikasi Face ID telah tersimpan.</p>
+      </div>
+      <div class="w-full rounded-md bg-light-surface-container-low p-gutter-sm flex items-center justify-between">
+        <span class="text-body-sm text-light-on-surface-variant">Waktu Tercatat</span>
+        <span id="success-time" class="font-mono text-mono-md text-light-primary tabular-nums">14:32:10 WIB</span>
+      </div>
+      <button type="button" onclick="closeSuccessModal()" class="w-full min-h-[48px] px-gutter-lg rounded-md bg-light-primary text-light-on-primary text-label-lg hover:bg-light-primary-container transition-colors">
+        <span>Tutup</span>
+      </button>
+    </div>
+  </div>
+
+  
+
+
+
+</section>
+
+<section class="screen hidden" data-screen="catatan">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared Mobile Top App Bar -->
+    <header class="sticky top-0 z-30 bg-light-primary text-light-on-primary px-page-margin py-gutter-md flex items-center justify-between border-b border-light-primary-container">
+      <div class="flex items-center gap-gutter-md">
+        <img data-logo src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Logo RSUD Prof. Dr. Margono Soekarjo" class="w-10 h-10 rounded-full bg-light-surface-container-lowest p-0.5 object-contain shrink-0">
+        <div class="flex flex-col">
+          <span class="font-title text-title-md text-light-on-primary leading-tight">SIMPEL PKL</span>
+          <span class="text-body-sm text-light-inverse-primary">RSUD Margono Soekarjo</span>
+        </div>
+      </div>
+
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Lihat notifikasi" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-primary-container text-light-on-primary hover:opacity-90 transition-opacity">
+        <span class="material-symbols-outlined text-[22px]">notifications</span>
+        <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-accent text-light-on-secondary-container tabular-nums">
+          <span class="text-label-sm">2</span>
+        </span>
+      </button>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Page Header + Add Activity CTA -->
+      <section class="flex items-center justify-between gap-gutter-sm">
+        <div>
+          <h1 class="font-headline text-headline-md text-light-on-surface">Catatan Kegiatan</h1>
+          <p class="text-body-sm text-light-on-surface-variant">Timeline logbook harian PKL</p>
+        </div>
+
+        <!-- COMPONENT: button-with-icon -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="toggleAddActivity()" class="inline-flex items-center justify-center gap-1 min-h-[44px] px-gutter-md rounded-md bg-light-primary text-light-on-primary font-body transition-colors duration-state-change ease-state-change hover:bg-light-primary-container active:scale-[0.98] shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+          <span class="text-label-md">Tambah</span>
+        </button>
+      </section>
+
+      <!-- Rekap & Export Excel / Cetak Card -->
+      <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <div class="w-10 h-10 rounded-md bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">table_view</span>
+          </div>
+          <div class="min-w-0">
+            <h2 class="text-label-lg text-light-on-surface leading-tight">Rekap &amp; Export Excel</h2>
+            <p class="text-body-sm text-light-on-surface-variant truncate">Absensi + catatan siap cetak</p>
+          </div>
+        </div>
+        <a href="#rekap" class="inline-flex items-center justify-center gap-1 min-h-[40px] px-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-primary text-label-md hover:bg-light-surface-variant transition-colors shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+          <span>Buka</span>
+        </a>
+      </section>
+
+      <!-- Collapsible Add Activity Form -->
+      <form id="add-activity-form" onsubmit="saveActivity(event)" class="hidden rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-light-on-surface">Tambah Catatan Baru</h2>
+          <button type="button" onclick="toggleAddActivity()" aria-label="Tutup form" class="text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="text-label-md text-light-on-surface">Judul Kegiatan</span>
+          <input id="act-title" type="text" required placeholder="Contoh: Penataan resep pasien rawat inap" class="w-full min-h-[44px] rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="text-label-md text-light-on-surface">Tanggal</span>
+            <input id="act-date" type="date" value="2026-12-06" required class="w-full min-h-[44px] rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="text-label-md text-light-on-surface">Jam</span>
+            <input id="act-time" type="time" value="08:30" required class="w-full min-h-[44px] rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="text-label-md text-light-on-surface">Unit / Bagian</span>
+            <input id="act-unit" type="text" value="Instalasi Farmasi" required class="w-full min-h-[44px] rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="text-label-md text-light-on-surface">Pemberi Tugas</span>
+            <input id="act-assigner" type="text" required placeholder="Contoh: Apt. Budi S." class="w-full min-h-[44px] rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="text-label-md text-light-on-surface">Deskripsi Kegiatan</span>
+          <textarea id="act-desc" rows="3" required placeholder="Jelaskan pekerjaan yang Anda lakukan..." class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
+        </label>
+
+        <label class="flex items-center justify-center gap-gutter-sm min-h-[48px] rounded-md border border-dashed border-light-primary bg-light-surface-container-low text-light-primary cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_camera</span>
+          <span class="text-label-md">Upload Foto Dokumentasi</span>
+          <input type="file" accept="image/*" class="hidden">
+        </label>
+
+        <button type="submit" class="w-full min-h-[48px] rounded-md bg-light-primary text-light-on-primary text-label-lg hover:bg-light-primary-container transition-colors">
+          Simpan Catatan
+        </button>
+      </form>
+
+      <!-- Timeline List -->
+      <section id="timeline-list" class="flex flex-col gap-gutter-md">
+
+        <!-- Item 1: Menunggu Persetujuan -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <span class="font-mono text-mono-sm text-light-primary">06 Des 2026 • 08:15 WIB</span>
+              <h2 class="font-title text-title-md text-light-on-surface">Pencatatan Resep Rawat Jalan</h2>
+              <p class="text-body-sm text-light-on-surface-variant">Instalasi Farmasi • Pemberi Tugas: Apt. Budi Santoso</p>
+            </div>
+            <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-warning-container text-on-warning-container shrink-0">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+              <span class="text-label-sm">Menunggu</span>
+            </span>
+          </header>
+          <p class="text-body-md text-light-on-surface-variant text-pretty">
+            Membantu verifikasi etiket obat dan pengecekan stok harian bersama apoteker pendamping.
+          </p>
+        </article>
+
+        <!-- Item 2: Perlu Revisi + Supervisor Comment -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <span class="font-mono text-mono-sm text-light-primary">05 Des 2026 • 10:30 WIB</span>
+              <h2 class="font-title text-title-md text-light-on-surface">Rekap Arsip Rekam Medis</h2>
+              <p class="text-body-sm text-light-on-surface-variant">Unit Rekam Medis • Pemberi Tugas: Sri Wahyuni, A.Md.RMIK</p>
+            </div>
+            <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-light-error-container text-light-on-error-container shrink-0">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">edit_note</span>
+              <span class="text-label-sm">Perlu Revisi</span>
+            </span>
+          </header>
+          <p class="text-body-md text-light-on-surface-variant text-pretty">
+            Pengelompokan berkas pasien rawat inap berdasarkan kode poli dan tanggal keluar.
+          </p>
+          <div class="rounded-md bg-light-surface-container-low p-gutter-sm flex flex-col gap-0.5">
+            <span class="text-label-sm text-light-primary">Komentar Pembimbing (Apt. Budi Santoso):</span>
+            <p class="text-body-sm text-light-on-surface">Mohon tambahkan jumlah berkas yang sudah diverifikasi pada deskripsi.</p>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- Link untuk catatan hari-hari sebelumnya -->
+      <a href="#catatan-lainnya" onclick="showOlderNotice(event)" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-primary text-label-lg hover:bg-light-surface-variant transition-colors">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+        <span>Lainnya (Catatan Sebelumnya)</span>
+      </a>
+      <p id="older-notice" class="hidden text-center text-body-sm text-light-on-surface-variant">
+        Menampilkan arsip catatan PKL lebih dari 2 hari terakhir.
+      </p>
+    </main>
+
+    <!-- Android Bottom Navigation Bar (4 Tabs) -->
+    <nav aria-label="Navigasi utama" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-1.5">
+      <div class="grid grid-cols-4 items-center">
+        <a href="#dashboard" class="flex flex-col items-center justify-center min-h-[52px] gap-0.5 text-light-on-surface-variant hover:text-light-primary transition-colors">
+          <span class="px-gutter-md py-0.5 rounded-full">
+            <span class="material-symbols-outlined text-[22px]">home</span>
+          </span>
+          <span class="text-label-sm">Beranda</span>
+        </a>
+
+        <a href="#absensi" class="flex flex-col items-center justify-center min-h-[52px] gap-0.5 text-light-on-surface-variant hover:text-light-primary transition-colors">
+          <span class="px-gutter-md py-0.5 rounded-full">
+            <span class="material-symbols-outlined text-[22px]">fingerprint</span>
+          </span>
+          <span class="text-label-sm">Absensi</span>
+        </a>
+
+        <a href="#catatan" aria-current="page" class="flex flex-col items-center justify-center min-h-[52px] gap-0.5 text-light-primary">
+          <span class="px-gutter-md py-0.5 rounded-full bg-light-surface-variant">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">edit_note</span>
+          </span>
+          <span class="text-label-sm font-semibold">Catatan</span>
+        </a>
+
+        <a href="#profil" class="flex flex-col items-center justify-center min-h-[52px] gap-0.5 text-light-on-surface-variant hover:text-light-primary transition-colors">
+          <span class="px-gutter-md py-0.5 rounded-full">
+            <span class="material-symbols-outlined text-[22px]">person</span>
+          </span>
+          <span class="text-label-sm">Profil</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  
+
+
+
+</section>
+
+<section class="screen hidden" data-screen="profil">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared Mobile Top App Bar -->
+    <header class="sticky top-0 z-30 bg-light-primary text-light-on-primary px-page-margin py-gutter-md flex items-center justify-between border-b border-light-primary-container">
+      <div class="flex items-center gap-gutter-md">
+        <img data-logo src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Logo RSUD Prof. Dr. Margono Soekarjo" class="w-10 h-10 rounded-full bg-light-surface-container-lowest p-0.5 object-contain shrink-0">
+        <div class="flex flex-col">
+          <span class="font-title text-title-md text-light-on-primary leading-tight">SIMPEL PKL</span>
+          <span class="text-body-sm text-light-inverse-primary">RSUD Margono Soekarjo</span>
+        </div>
+      </div>
+
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Lihat notifikasi" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-primary-container text-light-on-primary hover:opacity-90 transition-opacity">
+        <span class="material-symbols-outlined text-[22px]">notifications</span>
+        <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-accent text-light-on-secondary-container tabular-nums">
+          <span class="text-label-sm">2</span>
+        </span>
+      </button>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Simple Profile Header Card -->
+      <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl shadow-sm flex flex-col items-center text-center gap-gutter-sm">
+        <img data-avatar src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Foto profil Siti Rahmawati" class="w-20 h-20 rounded-full object-cover border-2 border-light-primary">
+        <div class="flex flex-col items-center gap-0.5">
+          <h1 class="font-headline text-headline-md text-light-on-surface">Siti Rahmawati</h1>
+          <span class="font-mono text-mono-sm text-light-primary tabular-nums">PKL-2026-0001</span>
+        </div>
+        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-gutter-md py-1 rounded-full bg-success-container text-on-success-container">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+          <span class="text-label-sm">Aktif PKL</span>
+        </span>
+      </section>
+
+      <!-- Simple Student & PKL Info List -->
+      <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant divide-y divide-light-outline-variant shadow-sm">
+        <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <span class="text-body-sm text-light-on-surface-variant">Asal Sekolah</span>
+          <span class="text-label-md text-light-on-surface text-right">SMK Kesehatan Bhakti Husada</span>
+        </div>
+        <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <span class="text-body-sm text-light-on-surface-variant">Jurusan</span>
+          <span class="text-label-md text-light-on-surface text-right">Farmasi Klinis</span>
+        </div>
+        <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <span class="text-body-sm text-light-on-surface-variant">Unit Penempatan</span>
+          <span class="text-label-md text-light-on-surface text-right">Instalasi Farmasi</span>
+        </div>
+        <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <span class="text-body-sm text-light-on-surface-variant">Periode PKL</span>
+          <span class="font-mono text-mono-sm text-light-on-surface text-right tabular-nums">01 Okt – 31 Des 2026</span>
+        </div>
+        <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <span class="text-body-sm text-light-on-surface-variant">Email Akun</span>
+          <span class="text-body-sm text-light-on-surface text-right truncate">siti.rahma@smkkesehatan.sch.id</span>
+        </div>
+      </section>
+
+      <!-- Simple Actions: Edit Profil & Logout -->
+      <section class="flex flex-col gap-gutter-sm">
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="toggleEditNotice()" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-primary text-label-lg hover:bg-light-surface-variant transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+          <span>Edit Profil</span>
+        </button>
+
+        <p id="edit-notice" class="hidden text-center text-body-sm text-light-primary">
+          Mode edit profil siap digunakan.
+        </p>
+
+        <a href="#login" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg rounded-md bg-light-error-container text-light-on-error-container text-label-lg hover:opacity-90 transition-opacity">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span>Keluar dari Akun</span>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Android Bottom Navigation Bar (4 Tabs) -->
+    <nav aria-label="Navigasi utama" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-1.5">
+      <div class="grid grid-cols-4 items-center">
+        <a href="#dashboard" class="flex flex-col items-center justify-center min-h-[52px] gap-0.5 text-light-on-surface-variant hover:text-light-primary transition-colors">
+          <span class="px-gutter-md py-0.5 rounded-full">
+            <span class="material-symbols-outlined text-[22px]">home</span>
+          </span>
+          <span class="text-label-sm">Beranda</span>
+        </a>
+
+        <a href="#absensi" class="flex flex-col items-center justify-center min-h-[52px] gap-0.5 text-light-on-surface-variant hover:text-light-primary transition-colors">
+          <span class="px-gutter-md py-0.5 rounded-full">
+            <span class="material-symbols-outlined text-[22px]">fingerprint</span>
+          </span>
+          <span class="text-label-sm">Absensi</span>
+        </a>
+
+        <a href="#catatan" class="flex flex-col items-center justify-center min-h-[52px] gap-0.5 text-light-on-surface-variant hover:text-light-primary transition-colors">
+          <span class="px-gutter-md py-0.5 rounded-full">
+            <span class="material-symbols-outlined text-[22px]">edit_note</span>
+          </span>
+          <span class="text-label-sm">Catatan</span>
+        </a>
+
+        <a href="#profil" aria-current="page" class="flex flex-col items-center justify-center min-h-[52px] gap-0.5 text-light-primary">
+          <span class="px-gutter-md py-0.5 rounded-full bg-light-surface-variant">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">person</span>
+          </span>
+          <span class="text-label-sm font-semibold">Profil</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  
+
+
+
+</section>
+
+<section class="screen hidden" data-screen="rekap">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Bar with Back Navigation to Catatan Kegiatan -->
+    <header class="sticky top-0 z-30 bg-light-primary text-light-on-primary px-page-margin py-gutter-md flex items-center justify-between border-b border-light-primary-container">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="#catatan" aria-label="Kembali ke Catatan Kegiatan" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary hover:opacity-90 transition-opacity shrink-0">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </a>
+        <div class="flex flex-col min-w-0">
+          <span class="font-title text-title-md text-light-on-primary leading-tight truncate">Rekap Laporan PKL</span>
+          <span class="text-body-sm text-light-inverse-primary truncate">Absensi &amp; Catatan Kegiatan</span>
+        </div>
+      </div>
+
+      <span class="px-gutter-sm py-1 rounded-full bg-light-primary-container text-light-on-primary text-label-sm shrink-0">
+        XLSX / PDF
+      </span>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Period Filter & Export Actions Card -->
+      <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <span class="text-label-md text-light-primary">Periode Rekapitulasi</span>
+            <h1 class="font-headline text-headline-md text-light-on-surface">Desember 2026</h1>
+          </div>
+          <span class="px-gutter-sm py-1 rounded-full bg-success-container text-on-success-container text-label-sm shrink-0">
+            Terhubung
+          </span>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="text-label-md text-light-on-surface">Rentang Data</span>
+          <select id="period-filter" onchange="filterPeriod()" class="w-full min-h-[44px] rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <option value="all">Semua Data (01–06 Des 2026)</option>
+            <option value="hadir">Hanya Status Hadir</option>
+            <option value="izin">Izin / Sakit</option>
+          </select>
+        </label>
+
+        <!-- Action Buttons: Export Excel & Pratinjau Cetak -->
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" onclick="triggerExcelExport()" class="inline-flex items-center justify-center gap-1.5 min-h-[48px] px-gutter-md rounded-md bg-light-primary text-light-on-primary text-label-lg hover:bg-light-primary-container active:scale-[0.98] transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">table_view</span>
+            <span class="text-label-lg">Export Excel</span>
+          </button>
+
+          <button type="button" onclick="openPrintPreview()" class="inline-flex items-center justify-center gap-1.5 min-h-[48px] px-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-primary text-label-lg hover:bg-light-surface-variant active:scale-[0.98] transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">print</span>
+            <span class="text-label-lg">Cetak Rekap</span>
+          </button>
+        </div>
+
+        <!-- Export Confirmation Feedback -->
+        <div id="export-feedback" class="hidden rounded-md bg-success-container text-on-success-container p-gutter-sm flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+          <div class="min-w-0">
+            <p class="text-label-md">Rekap Excel (.xlsx) Siap</p>
+            <p id="export-feedback-text" class="text-body-sm">
+              Rekap_PKL_Siti_Rahmawati_Des2026.xlsx mencakup 19 data absensi dan 12 catatan kegiatan.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Summary Recap Counts -->
+      <section class="grid grid-cols-3 gap-gutter-sm text-center">
+        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
+          <p id="count-hadir" class="font-headline text-headline-md text-light-primary tabular-nums">18</p>
+          <p class="text-body-sm text-light-on-surface-variant">Hadir</p>
+        </div>
+        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
+          <p id="count-izin" class="font-headline text-headline-md text-warning tabular-nums">1</p>
+          <p class="text-body-sm text-light-on-surface-variant">Izin / Sakit</p>
+        </div>
+        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
+          <p id="count-catatan" class="font-headline text-headline-md text-light-on-surface tabular-nums">12</p>
+          <p class="text-body-sm text-light-on-surface-variant">Catatan PKL</p>
+        </div>
+      </section>
+
+      <!-- Combined Attendance & Activity Notes List -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-title text-title-md text-light-on-surface">Data Gabungan Absensi &amp; Catatan</h2>
+          <span id="row-count-label" class="text-label-sm text-light-on-surface-variant shrink-0">4 entri</span>
+        </div>
+
+        <div id="rekap-list" class="flex flex-col gap-gutter-sm">
+
+          <!-- Entry 1 -->
+          <article data-status="hadir" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-light-primary">06 Des 2026</span>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm">Hadir</span>
+            </div>
+            <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Masuk 07:28 WIB • Pulang --:--</p>
+            <div class="pt-gutter-xs border-t border-light-outline-variant flex flex-col gap-0.5">
+              <p class="text-label-md text-light-on-surface">Pencatatan Resep Rawat Jalan</p>
+              <p class="text-body-sm text-light-on-surface-variant">Catatan Absen: Shift pagi di Instalasi Farmasi</p>
+            </div>
+          </article>
+
+          <!-- Entry 2 -->
+          <article data-status="hadir" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-light-primary">05 Des 2026</span>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm">Hadir</span>
+            </div>
+            <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Masuk 07:25 WIB • Pulang 14:05 WIB</p>
+            <div class="pt-gutter-xs border-t border-light-outline-variant flex flex-col gap-0.5">
+              <p class="text-label-md text-light-on-surface">Rekap Arsip Rekam Medis</p>
+              <p class="text-body-sm text-light-on-surface-variant">Catatan Absen: Verifikasi berkas poli</p>
+            </div>
+          </article>
+
+          <!-- Entry 3 -->
+          <article data-status="hadir" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-light-primary">04 Des 2026</span>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm">Hadir</span>
+            </div>
+            <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Masuk 07:30 WIB • Pulang 14:12 WIB</p>
+            <div class="pt-gutter-xs border-t border-light-outline-variant flex flex-col gap-0.5">
+              <p class="text-label-md text-light-on-surface">Penyiapan Obat Racikan</p>
+              <p class="text-body-sm text-light-on-surface-variant">Catatan Absen: —</p>
+            </div>
+          </article>
+
+          <!-- Entry 4 -->
+          <article data-status="izin" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-light-primary">03 Des 2026</span>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container text-label-sm">Izin</span>
+            </div>
+            <p class="text-body-sm text-light-on-surface-variant">Keterangan: Bimbingan PKL di SMK</p>
+            <div class="pt-gutter-xs border-t border-light-outline-variant flex flex-col gap-0.5">
+              <p class="text-label-md text-light-on-surface-variant">Tidak ada catatan kegiatan</p>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Android Bottom Navigation Bar (4 Tabs) -->
+    <nav aria-label="Navigasi utama" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-1.5">
+      <div class="grid grid-cols-4 items-center">
+        <a href="#dashboard" class="flex flex-col items-center justify-center min-h-[52px] gap-0.5 text-light-on-surface-variant hover:text-light-primary transition-colors">
+          <span class="px-gutter-md py-0.5 rounded-full">
+            <span class="material-symbols-outlined text-[22px]">home</span>
+          </span>
+          <span class="text-label-sm">Beranda</span>
+        </a>
+
+        <a href="#absensi" class="flex flex-col items-center justify-center min-h-[52px] gap-0.5 text-light-on-surface-variant hover:text-light-primary transition-colors">
+          <span class="px-gutter-md py-0.5 rounded-full">
+            <span class="material-symbols-outlined text-[22px]">fingerprint</span>
+          </span>
+          <span class="text-label-sm">Absensi</span>
+        </a>
+
+        <a href="#catatan" aria-current="page" class="flex flex-col items-center justify-center min-h-[52px] gap-0.5 text-light-primary">
+          <span class="px-gutter-md py-0.5 rounded-full bg-light-surface-variant">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">edit_note</span>
+          </span>
+          <span class="text-label-sm font-semibold">Catatan</span>
+        </a>
+
+        <a href="#profil" class="flex flex-col items-center justify-center min-h-[52px] gap-0.5 text-light-on-surface-variant hover:text-light-primary transition-colors">
+          <span class="px-gutter-md py-0.5 rounded-full">
+            <span class="material-symbols-outlined text-[22px]">person</span>
+          </span>
+          <span class="text-label-sm">Profil</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- Print Preview Modal (Siap Cetak) -->
+  <div id="print-modal" role="dialog" aria-modal="true" aria-labelledby="print-title" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-light-on-surface/50 px-gutter-md">
+    <div class="w-full max-w-[358px] rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+        <div>
+          <span class="text-label-sm text-light-primary">Pratinjau Dokumen Cetak</span>
+          <h2 id="print-title" class="font-title text-title-md text-light-on-surface">Laporan Rekap PKL</h2>
+        </div>
+        <button type="button" onclick="closePrintPreview()" aria-label="Tutup pratinjau cetak" class="text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-[22px]">close</span>
+        </button>
+      </div>
+
+      <!-- Mini A4 Report Sheet Preview -->
+      <div class="rounded-md border border-light-outline-variant bg-light-surface p-gutter-md flex flex-col gap-gutter-sm text-left">
+        <div class="border-b border-light-outline-variant pb-gutter-xs">
+          <p class="font-title text-label-md text-light-on-surface">RSUD Prof. Dr. Margono Soekarjo</p>
+          <p class="text-body-sm text-light-on-surface-variant">Rekap Absensi &amp; Catatan Kegiatan PKL • Des 2026</p>
+        </div>
+
+        <div class="text-body-sm text-light-on-surface flex flex-col gap-0.5">
+          <p><span class="text-light-on-surface-variant">Nama:</span> Siti Rahmawati (XI Farmasi Klinis)</p>
+          <p><span class="text-light-on-surface-variant">Rekap:</span> 18 Hadir • 1 Izin • 12 Catatan</p>
+        </div>
+
+        <div class="rounded border border-light-outline-variant overflow-hidden">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low text-label-sm text-light-on-surface">
+              <tr>
+                <th class="p-1.5 border-b border-light-outline-variant">Tgl</th>
+                <th class="p-1.5 border-b border-light-outline-variant">Status</th>
+                <th class="p-1.5 border-b border-light-outline-variant">Kegiatan &amp; Catatan</th>
+              </tr>
+            </thead>
+            <tbody class="text-[11px] leading-snug text-light-on-surface divide-y divide-light-outline-variant">
+              <tr>
+                <td class="p-1.5 font-mono">06/12</td>
+                <td class="p-1.5">Hadir</td>
+                <td class="p-1.5">Resep Rawat Jalan (Shift pagi)</td>
+              </tr>
+              <tr>
+                <td class="p-1.5 font-mono">05/12</td>
+                <td class="p-1.5">Hadir</td>
+                <td class="p-1.5">Arsip Rekam Medis (Poli)</td>
+              </tr>
+              <tr>
+                <td class="p-1.5 font-mono">03/12</td>
+                <td class="p-1.5">Izin</td>
+                <td class="p-1.5">Bimbingan PKL di SMK</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pt-gutter-xs flex justify-between text-[11px] text-light-on-surface-variant">
+          <div>
+            <p>Siswa PKL,</p>
+            <p class="pt-4 font-semibold text-light-on-surface">Siti Rahmawati</p>
+          </div>
+          <div class="text-right">
+            <p>Pembimbing Lapangan,</p>
+            <p class="pt-4 font-semibold text-light-on-surface">Apt. Budi Santoso</p>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" onclick="closePrintPreview()" class="w-full min-h-[44px] rounded-md bg-light-primary text-light-on-primary text-label-lg hover:bg-light-primary-container transition-colors">
+        Tutup Pratinjau
+      </button>
+    </div>
+  </div>
+
+  
+
+
+
+</section>
+
+<script src="login.js"></script>
+<script src="register.js"></script>
+<script src="absensi.js"></script>
+<script src="catatan.js"></script>
+<script src="profil.js"></script>
+<script src="rekap.js"></script>
+<script src="logo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
