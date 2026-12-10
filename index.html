@@ -230,17 +230,111 @@
           <textarea id="reg-address" rows="2" required placeholder="Contoh: Jl. Dr. Gumbreg No. 1, Purwokerto" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary resize-none"></textarea>
         </label>
 
-        <!-- Asal Sekolah / Instansi -->
-        <label class="w-full flex flex-col gap-gutter-xs">
-          <span class="text-label-md text-light-on-surface">Asal Sekolah / Instansi</span>
-          <input id="reg-school" type="text" required placeholder="Contoh: SMK Kesehatan Bhakti Husada" class="w-full min-h-[48px] px-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-        </label>
+       
 
-        <!-- Jurusan -->
-        <label class="w-full flex flex-col gap-gutter-xs">
-          <span class="text-label-md text-light-on-surface">Jurusan</span>
-          <input id="reg-major" type="text" required placeholder="Contoh: Farmasi Klinis / Keperawatan" class="w-full min-h-[48px] px-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-        </label>
+<!-- ASAL SEKOLAH / INSTANSI -->
+<label class="w-full flex flex-col gap-gutter-xs">
+    <span class="text-label-md text-light-on-surface">
+        Asal Sekolah / Instansi
+    </span>
+
+    <select id="reg-school" required
+        class="w-full min-h-[48px] px-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+
+        <option value="" disabled selected>
+            Pilih Sekolah / Instansi
+        </option>
+
+        <optgroup label="SMK Negeri">
+            <option>SMK Negeri 1 Purwokerto</option>
+            <option>SMK Negeri 2 Purwokerto</option>
+            <option>SMK Negeri 3 Purwokerto</option>
+        </optgroup>
+
+        <optgroup label="SMK Swasta Purwokerto">
+            <option>SMK Bakti Purwokerto</option>
+            <option>SMK Bina Taruna Purwokerto</option>
+            <option>SMK Kesatrian Purwokerto</option>
+            <option>SMK Mardikenya Purwokerto</option>
+            <option>SMK Swagaya 1 Purwokerto</option>
+            <option>SMK Widya Karya Purwokerto</option>
+            <option>SMK Veteran Jenderal Gatot Subroto Purwokerto</option>
+            <option>SMK Telkom Purwokerto</option>
+            <option>SMK Bina Teknologi Purwokerto</option>
+            <option>SMK Citra Bangsa Mandiri Purwokerto</option>
+            <option>SMK Diponegoro 1 Purwokerto</option>
+            <option>SMK Ma'arif NU 1 Purwokerto</option>
+            <option>SMK Muhammadiyah 1 Purwokerto</option>
+            <option>SMK Muhammadiyah 3 Purwokerto</option>
+            <option>SMK Nasional Purwokerto</option>
+            <option>SMK Swagaya 2 Purwokerto</option>
+            <option>SMK Teknologi Nasional Purwokerto</option>
+            <option>SMK Tujuh Lima 1 Purwokerto</option>
+            <option>SMK Tujuh Lima 2 Purwokerto</option>
+            <option>SMK YPPPK Maranatha Purwokerto</option>
+            <option>SMK Wiworotomo Purwokerto</option>
+            <option>SMK Teknik Informasi Bina Citra Informatika Purwokerto</option>
+        </optgroup>
+
+        <option value="Instansi Lainnya">Instansi Lainnya</option>
+        <option value="Sekolah Lainnya">Sekolah Lainnya</option>
+    </select>
+</label>
+
+
+<!-- JURUSAN -->
+<label class="w-full flex flex-col gap-gutter-xs">
+    <span class="text-label-md text-light-on-surface">
+        Jurusan
+    </span>
+
+    <select id="reg-major" required
+        class="w-full min-h-[48px] px-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+
+        <option value="" disabled selected>
+            Pilih Jurusan
+        </option>
+
+        <optgroup label="Bisnis dan Manajemen">
+            <option>Akuntansi dan Keuangan Lembaga (AKL)</option>
+            <option>Manajemen Perkantoran dan Layanan Bisnis (MPLB)</option>
+            <option>Bisnis Daring dan Pemasaran</option>
+            <option>Perbankan Syariah</option>
+        </optgroup>
+
+        <optgroup label="Teknologi Informasi">
+            <option>Rekayasa Perangkat Lunak (RPL)</option>
+            <option>Pengembangan Gim (PG)</option>
+            <option>Teknik Komputer dan Jaringan (TKJ)</option>
+            <option>Teknik Jaringan Akses Telekomunikasi (TJAT)</option>
+            <option>Multimedia</option>
+            <option>Desain Komunikasi Visual (DKV)</option>
+        </optgroup>
+
+        <optgroup label="Teknik dan Industri">
+            <option>Teknik Mesin</option>
+            <option>Teknik Pemesinan</option>
+            <option>Teknik Kendaraan Ringan Otomotif (TKRO)</option>
+            <option>Teknik dan Bisnis Sepeda Motor (TBSM)</option>
+            <option>Teknik Audio Video (TAV)</option>
+            <option>Teknik Elektronika Industri</option>
+            <option>Teknik Instalasi Tenaga Listrik</option>
+            <option>Teknik Otomasi Industri</option>
+            <option>Desain Pemodelan dan Informasi Bangunan (DPIB)</option>
+            <option>Konstruksi Gedung, Sanitasi dan Perawatan</option>
+            <option>Desain Interior dan Teknik Furnitur</option>
+        </optgroup>
+
+        <optgroup label="Kesehatan dan Tata Boga">
+            <option>Farmasi Klinis dan Komunitas</option>
+            <option>Keperawatan</option>
+            <option>Tata Boga</option>
+            <option>Tata Busana</option>
+        </optgroup>
+
+        <option value="Jurusan Lainnya">Jurusan Lainnya</option>
+    </select>
+</label>
 
         <!-- Unit Penempatan -->
         <label class="w-full flex flex-col gap-gutter-xs">
@@ -1380,5 +1474,6 @@
 <script src="rekap.js"></script>
 <script src="logo.js"></script>
 <script src="app.js"></script>
+<script src="notifikasi.js"></script>
 </body>
 </html>

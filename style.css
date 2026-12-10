@@ -1,9 +1,89 @@
-.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
-html{scroll-behavior:auto}
-    body{background:#F6FBF3}
-    body.is-splash{background:#005F32}
-    .screen.hidden{display:none}
-    @media (min-width:480px){
-      body:not(.is-splash){background:#D6DBD4}
-      .screen > :first-child{box-shadow:0 0 40px rgba(0,0,0,.14)}
+/* ===== MATERIAL ICONS ===== */
+.material-symbols-outlined {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    box-sizing: content-box;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+    flex-shrink: 0;
+}
+
+/* ===== GLOBAL ===== */
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #F6FBF3;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+/* ===== SPLASH SCREEN ===== */
+body.is-splash {
+    background: #005F32;
+}
+
+/* ===== SCREEN / HALAMAN ===== */
+.screen {
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+}
+
+.screen.hidden {
+    display: none !important;
+}
+
+/* ===== RESPONSIVE DESKTOP ===== */
+@media (min-width: 480px) {
+    body:not(.is-splash) {
+        background: #D6DBD4;
     }
+
+    .screen > :first-child {
+        box-shadow: 0 0 40px rgba(0, 0, 0, 0.14);
+    }
+}
+
+/* ===== RESPONSIVE MOBILE ===== */
+@media (max-width: 479px) {
+    body {
+        width: 100%;
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+
+    .screen {
+        width: 100%;
+        min-height: 100vh;
+    }
+
+    .screen > :first-child {
+        width: 100%;
+        max-width: 100%;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    input,
+    select,
+    textarea,
+    button {
+        max-width: 100%;
+        font-size: 16px;
+    }
+}
