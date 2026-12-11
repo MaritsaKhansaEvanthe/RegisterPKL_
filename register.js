@@ -1,4 +1,10 @@
 
+/* ========================================
+   REGISTER SISWA SIMPEL PKL
+   Menghubungkan form registrasi ke PHP
+======================================== */
+
+
 /* ===== REGISTER PASSWORD ===== */
 
 function toggleRegPassword() {
@@ -53,11 +59,10 @@ function checkPasswordRules() {
 /* ===== POPUP REGISTRASI BERHASIL ===== */
 
 function showRegisterSuccess() {
-    // Hapus popup sebelumnya jika ada
     const oldModal = document.getElementById('register-success-modal');
+
     if (oldModal) oldModal.remove();
 
-    // Buat background popup
     const modal = document.createElement('div');
     modal.id = 'register-success-modal';
 
@@ -78,7 +83,6 @@ function showRegisterSuccess() {
         zIndex: '999999'
     });
 
-    // Isi popup
     modal.innerHTML = `
         <div style="
             width: 100%;
@@ -149,7 +153,6 @@ function showRegisterSuccess() {
 
     document.body.appendChild(modal);
 
-    // Tombol OK
     document.getElementById('register-success-ok')
         .addEventListener('click', closeRegisterSuccess);
 }
@@ -164,7 +167,7 @@ function closeRegisterSuccess() {
         modal.remove();
     }
 
-    window.location.hash = 'login';
+    window.location.hash = '#login';
 }
 
 
@@ -190,7 +193,9 @@ function showRegisterError(message) {
 const registerForm = document.getElementById('register-form');
 
 if (registerForm) {
-    registerForm.addEventListener('submit', function(e) {
+
+    registerForm.addEventListener('submit', async function (e) {
+
         e.preventDefault();
 
         const name = document.getElementById('reg-name').value.trim();
@@ -206,9 +211,13 @@ if (registerForm) {
         const email = document.getElementById('reg-email').value.trim();
         const pass = document.getElementById('reg-password').value;
 
+        const submitButton = registerForm.querySelector(
+            'button[type="submit"], input[type="submit"]'
+        );
+
         const alertBox = document.getElementById('reg-alert');
 
-        // Periksa semua data
+        // Memeriksa seluruh data
         if (
             !name || !nisn || !induk || !phone ||
             !address || !school || !major || !unit ||
@@ -220,7 +229,7 @@ if (registerForm) {
             return;
         }
 
-        // Periksa format email
+        // Memeriksa format email
         const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
         if (!emailPattern.test(email)) {
@@ -228,7 +237,7 @@ if (registerForm) {
             return;
         }
 
-        // Periksa password
+        // Memeriksa password
         if (
             pass.length < 6 ||
             !/[A-Z]/.test(pass) ||
@@ -240,7 +249,7 @@ if (registerForm) {
             return;
         }
 
-        // Periksa periode PKL
+        // Memeriksa periode PKL
         if (new Date(end) < new Date(start)) {
             showRegisterError(
                 'Tanggal selesai PKL tidak boleh sebelum tanggal mulai.'
@@ -248,12 +257,78 @@ if (registerForm) {
             return;
         }
 
-        // Hilangkan pesan error
-        if (alertBox) {
-            alertBox.className = 'hidden';
+        // Menyiapkan data untuk dikirim ke PHP
+        const dataRegistrasi = {
+            nama: name,
+            nisn: nisn,
+            nis: induk,
+            no_hp: phone,
+            alamat: address,
+            asal_sekolah: school,
+            jurusan: major,
+            unit: unit,
+            tanggal_mulai: start,
+            tanggal_selesai: end,
+            email: email,
+            password: pass
+        };
+
+        try {
+
+            // Mencegah tombol ditekan berulang kali
+            if (submitButton) {
+                submitButton.disabled = true;
+                submitButton.dataset.oldText =
+                    submitButton.textContent;
+
+                submitButton.textContent = 'Memproses...';
+            }
+
+            if (alertBox) {
+                alertBox.className = 'hidden';
+            }
+
+            // Mengirim data ke PHP
+            const response = await fetch('api/register.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(dataRegistrasi)
+            });
+
+            const hasil = await response.json();
+
+            // Memeriksa hasil dari PHP
+            if (!response.ok || !hasil.success) {
+                throw new Error(
+                    hasil.message || 'Registrasi gagal. Silakan coba lagi.'
+                );
+            }
+
+            // Popup hanya muncul jika database berhasil menyimpan data
+            showRegisterSuccess();
+
+        } catch (error) {
+
+            console.error('Registrasi error:', error);
+
+            showRegisterError(
+                error.message ||
+                'Tidak dapat menghubungi server. Periksa koneksi localhost.'
+            );
+
+        } finally {
+
+            // Mengaktifkan kembali tombol
+            if (submitButton) {
+                submitButton.disabled = false;
+                submitButton.textContent =
+                    submitButton.dataset.oldText || 'Daftar';
+            }
+
         }
 
-        // Tampilkan popup berhasil
-        showRegisterSuccess();
     });
+
 }
