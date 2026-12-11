@@ -7,6 +7,44 @@
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@600;700&amp;family=Radio+Canada+Big:wght@400;500;600&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    .face-camera-frame {
+      width: 100%;
+      max-width: 320px;
+      aspect-ratio: 4 / 3;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #111827;
+    }
+    .face-camera-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .face-camera-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 8px;
+      color: white;
+      background: #1f2937;
+      text-align: center;
+      padding: 12px;
+    }
+    .face-camera-placeholder.hidden { display: none; }
+    #btn-simpan-absen:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+  </style>
+
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
 <section class="screen hidden" data-screen="splash">
@@ -299,6 +337,38 @@
             </span>
           </div>
         </div>
+
+
+        <!-- Face ID: Pendaftaran Wajah -->
+        <section class="w-full flex flex-col gap-gutter-sm rounded-lg border border-light-outline-variant bg-light-surface-container-low p-gutter-md">
+          <div class="flex flex-col gap-0.5">
+            <span class="text-label-md text-light-on-surface">Pendaftaran Face ID</span>
+            <p class="text-body-sm text-light-on-surface-variant">
+              Aktifkan kamera dan posisikan wajah di tengah bingkai. Tahap ini baru menampilkan kamera, belum menyimpan atau mencocokkan data wajah.
+            </p>
+          </div>
+
+          <div class="face-camera-frame">
+            <video id="register-camera" autoplay muted playsinline></video>
+            <div id="register-camera-placeholder" class="face-camera-placeholder">
+              <span class="material-symbols-outlined text-[42px]">videocam</span>
+              <span class="text-body-sm">Pratinjau kamera akan tampil di sini</span>
+            </div>
+          </div>
+
+          <label class="flex items-start gap-2 text-body-sm text-light-on-surface">
+            <input id="face-consent" type="checkbox" class="mt-1 rounded border-light-outline text-light-primary focus:ring-light-primary">
+            <span>Saya menyetujui penggunaan kamera untuk proses pendaftaran Face ID.</span>
+          </label>
+
+          <button type="button" onclick="startRegisterCamera()" class="w-full min-h-[44px] rounded-md bg-light-primary text-light-on-primary text-label-md hover:bg-light-primary-container transition-colors">
+            <span class="material-symbols-outlined text-[18px] align-middle mr-1">photo_camera</span>
+            Aktifkan Kamera
+          </button>
+          <p id="register-camera-status" role="status" class="text-body-sm text-light-on-surface-variant text-center">
+            Centang persetujuan, lalu aktifkan kamera.
+          </p>
+        </section>
 
         <!-- Submit Registration -->
         <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center min-h-[48px] px-gutter-xl py-gutter-md mt-gutter-xs rounded-md bg-light-primary text-light-on-primary font-body transition-colors duration-state-change ease-state-change hover:bg-light-primary-container active:scale-[0.98]">
@@ -726,9 +796,10 @@
 
       <!-- Face ID Scanner Frame -->
       <div class="relative w-32 h-32 rounded-xl border-2 border-light-primary bg-light-surface-container-low p-1.5 flex items-center justify-center overflow-hidden">
-        <img data-avatar src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Pratinjau wajah Siti Rahmawati" class="w-full h-full object-cover rounded-lg">
-        <div id="faceid-scan-overlay" class="absolute inset-0 flex items-center justify-center bg-light-primary/15">
-          <span id="faceid-icon" class="material-symbols-outlined text-[40px] text-light-on-primary drop-shadow">face</span>
+        <video id="attendance-camera" autoplay muted playsinline class="w-full h-full object-cover rounded-lg"></video>
+        <div id="attendance-camera-placeholder" class="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-light-surface-container-low text-light-on-surface-variant text-center p-2">
+          <span class="material-symbols-outlined text-[40px]">videocam</span>
+          <span class="text-[11px]">Kamera belum aktif</span>
         </div>
       </div>
 
@@ -1372,7 +1443,10 @@
 
 </section>
 
+
 <script src="login.js"></script>
+<!-- Face API.js browser build harus dimuat sebelum register.js dan absensi.js -->
+<script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.js"></script>
 <script src="register.js"></script>
 <script src="absensi.js"></script>
 <script src="catatan.js"></script>
@@ -1380,5 +1454,29 @@
 <script src="rekap.js"></script>
 <script src="logo.js"></script>
 <script src="app.js"></script>
+
+<!-- Memuat model Face Recognition sekali saat aplikasi dibuka -->
+<script>
+  window.faceModelsReady = (async function () {
+    if (!window.faceapi) {
+      console.error('Face API.js tidak berhasil dimuat.');
+      return false;
+    }
+
+    try {
+      await Promise.all([
+        faceapi.nets.tinyFaceDetector.loadFromUri('./models/tiny_face_detector'),
+        faceapi.nets.faceLandmark68Net.loadFromUri('./models/face_landmark_68'),
+        faceapi.nets.faceRecognitionNet.loadFromUri('./models/face_recognition')
+      ]);
+
+      console.info('SEMUA MODEL FACE RECOGNITION BERHASIL DIMUAT');
+      return true;
+    } catch (error) {
+      console.error('MODEL FACE RECOGNITION GAGAL DIMUAT:', error);
+      return false;
+    }
+  })();
+</script>
 </body>
 </html>
