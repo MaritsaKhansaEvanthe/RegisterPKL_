@@ -60,6 +60,21 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     responseJSON(false, "Format email tidak valid.");
 }
 
+// Memeriksa panjang data sesuai struktur database
+if (
+    strlen($nisn) > 20 ||
+    strlen($nis) > 20 ||
+    strlen($nama) > 100 ||
+    strlen($asalSekolah) > 150 ||
+    strlen($jurusan) > 100 ||
+    strlen($noHp) > 20 ||
+    strlen($unit) > 100 ||
+    strlen($email) > 50
+) {
+    http_response_code(400);
+    responseJSON(false, "Ada data yang melebihi batas karakter database.");
+}
+
 // Memeriksa password
 if (
     strlen($passwordUser) < 6 ||
@@ -84,6 +99,20 @@ if (
     responseJSON(false, "Format tanggal tidak valid.");
 }
 
+// Memastikan tanggal benar-benar valid
+$tanggalMulaiObj = DateTime::createFromFormat("!Y-m-d", $tanggalMulai);
+$tanggalSelesaiObj = DateTime::createFromFormat("!Y-m-d", $tanggalSelesai);
+
+if (
+    !$tanggalMulaiObj ||
+    !$tanggalSelesaiObj ||
+    $tanggalMulaiObj->format("Y-m-d") !== $tanggalMulai ||
+    $tanggalSelesaiObj->format("Y-m-d") !== $tanggalSelesai
+) {
+    http_response_code(400);
+    responseJSON(false, "Tanggal PKL tidak valid.");
+}
+
 // Memeriksa urutan tanggal PKL
 if ($tanggalSelesai < $tanggalMulai) {
     http_response_code(400);
@@ -106,14 +135,28 @@ try {
         responseJSON(false, "Email sudah digunakan.");
     }
 
+    // Memeriksa apakah NISN sudah terdaftar
+    $cekNISN = $koneksi->prepare(
+        "SELECT IdSiswa FROM siswa
+         WHERE NISN = ?
+         LIMIT 1"
+    );
+
+    $cekNISN->execute([$nisn]);
+
+    if ($cekNISN->fetch()) {
+        http_response_code(409);
+        responseJSON(false, "NISN sudah terdaftar.");
+    }
+
+    // Memulai transaksi database
+    $koneksi->beginTransaction();
+
     // Mengamankan password menggunakan hash
     $passwordHash = password_hash(
         $passwordUser,
         PASSWORD_DEFAULT
     );
-
-    // Memulai transaksi database
-    $koneksi->beginTransaction();
 
     // Menyimpan biodata siswa
     $sqlSiswa = "
@@ -149,6 +192,11 @@ try {
 
     // Mengambil ID siswa yang baru dibuat
     $idSiswa = $koneksi->lastInsertId();
+
+    // Memastikan ID siswa berhasil dibuat
+    if (!$idSiswa) {
+        throw new Exception("ID siswa gagal dibuat.");
+    }
 
     // Menyimpan akun login siswa
     // Level 2 ditetapkan sebagai level siswa
@@ -195,7 +243,7 @@ try {
 
     responseJSON(
         false,
-        "Registrasi gagal. Periksa struktur tabel database."
+        "Registrasi gagal. Periksa struktur tabel database. Detail: " . $e->getMessage()
     );
 
 } catch (Throwable $e) {
