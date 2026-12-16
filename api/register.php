@@ -2,10 +2,11 @@
 <?php
 // ========================================
 // REGISTER SISWA SIMPEL PKL
-// Menyimpan data siswa dan akun login
+// Menyimpan biodata, akun login, dan Face ID
 // ========================================
 
 require_once "config.php";
+require_once "face-security.php";
 
 // Hanya menerima request POST
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
@@ -35,6 +36,9 @@ $tanggalSelesai = trim($data["tanggal_selesai"] ?? "");
 $email = trim($data["email"] ?? "");
 $passwordUser = $data["password"] ?? "";
 
+// Mengambil Face Descriptor
+$faceDescriptor = $data["face_descriptor"] ?? null;
+
 // Memeriksa data wajib
 if (
     $nama === "" ||
@@ -54,13 +58,45 @@ if (
     responseJSON(false, "Mohon lengkapi seluruh data registrasi.");
 }
 
+// Memeriksa persetujuan penggunaan Face ID
+if (($data["face_consent"] ?? false) !== true) {
+    http_response_code(400);
+    responseJSON(false, "Persetujuan penggunaan data wajah diperlukan.");
+}
+
+// Memeriksa Face Descriptor
+if (
+    !is_array($faceDescriptor) ||
+    count($faceDescriptor) !== 128
+) {
+    http_response_code(400);
+    responseJSON(false, "Data Face ID tidak valid. Silakan pindai wajah kembali.");
+}
+
+// Memastikan semua nilai descriptor berupa angka valid
+foreach ($faceDescriptor as $value) {
+    if (
+        !is_numeric($value) ||
+        !is_finite((float) $value)
+    ) {
+        http_response_code(400);
+        responseJSON(false, "Format Face Descriptor tidak valid.");
+    }
+}
+
+// Mengubah descriptor menjadi array angka
+$faceDescriptor = array_map(
+    "floatval",
+    $faceDescriptor
+);
+
 // Memeriksa format email
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     http_response_code(400);
     responseJSON(false, "Format email tidak valid.");
 }
 
-// Memeriksa panjang data sesuai struktur database
+// Memeriksa panjang data
 if (
     strlen($nisn) > 20 ||
     strlen($nis) > 20 ||
@@ -120,7 +156,6 @@ if ($tanggalSelesai < $tanggalMulai) {
 }
 
 try {
-
     // Memeriksa apakah email sudah digunakan
     $cekLogin = $koneksi->prepare(
         "SELECT IdLogin FROM login
@@ -149,10 +184,13 @@ try {
         responseJSON(false, "NISN sudah terdaftar.");
     }
 
+    // Mengenkripsi descriptor sebelum transaksi
+    $encryptedDescriptor = encryptFaceDescriptor($faceDescriptor);
+
     // Memulai transaksi database
     $koneksi->beginTransaction();
 
-    // Mengamankan password menggunakan hash
+    // Mengamankan password
     $passwordHash = password_hash(
         $passwordUser,
         PASSWORD_DEFAULT
@@ -190,16 +228,14 @@ try {
         $tanggalSelesai
     ]);
 
-    // Mengambil ID siswa yang baru dibuat
+    // Mengambil ID siswa
     $idSiswa = $koneksi->lastInsertId();
 
-    // Memastikan ID siswa berhasil dibuat
     if (!$idSiswa) {
-        throw new Exception("ID siswa gagal dibuat.");
+        throw new RuntimeException("ID siswa gagal dibuat.");
     }
 
-    // Menyimpan akun login siswa
-    // Level 2 ditetapkan sebagai level siswa
+    // Menyimpan akun login
     $sqlLogin = "
         INSERT INTO login (
             Username,
@@ -218,21 +254,36 @@ try {
         $idSiswa
     ]);
 
-    // Menyelesaikan transaksi
+    // Menyimpan Face Descriptor terenkripsi
+    $sqlFace = "
+        INSERT INTO facedata (
+            IdSiswa,
+            FaceDescriptor
+        ) VALUES (?, ?)
+    ";
+
+    $stmtFace = $koneksi->prepare($sqlFace);
+
+    $stmtFace->execute([
+        $idSiswa,
+        $encryptedDescriptor
+    ]);
+
+    // Menyelesaikan seluruh transaksi
     $koneksi->commit();
 
     responseJSON(
         true,
-        "Registrasi siswa berhasil!",
+        "Registrasi siswa dan Face ID berhasil!",
         [
             "id_siswa" => $idSiswa,
-            "username" => $email
+            "username" => $email,
+            "face_id_registered" => true
         ]
     );
 
 } catch (PDOException $e) {
 
-    // Membatalkan transaksi jika terjadi kesalahan
     if ($koneksi->inTransaction()) {
         $koneksi->rollBack();
     }
@@ -243,7 +294,7 @@ try {
 
     responseJSON(
         false,
-        "Registrasi gagal. Periksa struktur tabel database. Detail: " . $e->getMessage()
+        "Registrasi gagal. Periksa struktur database dan koneksi server."
     );
 
 } catch (Throwable $e) {
@@ -258,7 +309,7 @@ try {
 
     responseJSON(
         false,
-        "Terjadi kesalahan pada proses registrasi."
+        "Terjadi kesalahan pada proses registrasi Face ID."
     );
 }
 ?>

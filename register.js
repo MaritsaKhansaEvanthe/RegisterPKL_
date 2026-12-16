@@ -1,10 +1,11 @@
 
 /* =====================================================
    REGISTER SISWA SIMPEL PKL
-   Integrasi:
-   - MediaPipe Face Detection
-   - Validasi Form
-   - API PHP dan Database MySQL
+   - face-api.js
+   - Deteksi wajah real-time
+   - Ekstraksi Face Descriptor
+   - Registrasi PHP dan MySQL
+   - Kamera tanpa mirror
 ===================================================== */
 
 // =====================================================
@@ -12,11 +13,11 @@
 // =====================================================
 
 let registerFaceStream = null;
-let registerFaceDetector = null;
 let registerDetectionAnimation = null;
 let registerFaceDetected = false;
-let registerDetectorLoading = false;
 let registerCameraStarting = false;
+let registerDetectionBusy = false;
+let registerModelsReady = false;
 
 // =====================================================
 // ELEMEN HTML
@@ -31,6 +32,42 @@ const registerForm = document.getElementById('register-form');
 const startRegisterCameraBtn = document.querySelector(
     '[onclick="startRegisterCamera()"]'
 );
+
+// =====================================================
+// PENGATURAN KAMERA TANPA MIRROR
+// =====================================================
+
+function setRegisterCameraNoMirror() {
+    if (!registerFaceVideo) return;
+
+    registerFaceVideo.style.setProperty(
+        'transform',
+        'scaleX(-1)',
+        'important'
+    );
+
+    registerFaceVideo.style.setProperty(
+        '-webkit-transform',
+        'scaleX(-1)',
+        'important'
+    );
+
+    registerFaceVideo.style.setProperty(
+        'scale',
+        'none',
+        'important'
+    );
+
+    registerFaceVideo.style.setProperty(
+        'object-fit',
+        'cover'
+    );
+
+    registerFaceVideo.style.setProperty(
+        'object-position',
+        'center'
+    );
+}
 
 // =====================================================
 // TOGGLE PASSWORD
@@ -90,49 +127,61 @@ function checkPasswordRules() {
 }
 
 // =====================================================
-// MEMUAT MEDIAPIPE FACE DETECTOR
+// MEMUAT MODEL FACE-API.JS
 // =====================================================
 
-async function loadRegisterFaceDetector() {
-    if (registerFaceDetector) {
-        return registerFaceDetector;
-    }
+async function loadRegisterFaceModels() {
+    if (registerModelsReady) return true;
 
-    if (registerDetectorLoading) {
-        throw new Error('Model deteksi wajah sedang dimuat.');
-    }
-
-    registerDetectorLoading = true;
-
-    try {
-        const vision = await import(
-            'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs'
+    if (!window.faceapi) {
+        throw new Error(
+            'face-api.js belum dimuat. Periksa script pada index.html.'
         );
-
-        const visionFiles =
-            await vision.FilesetResolver.forVisionTasks(
-                'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'
-            );
-
-        registerFaceDetector =
-            await vision.FaceDetector.createFromOptions(
-                visionFiles,
-                {
-                    baseOptions: {
-                        modelAssetPath:
-                            'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite',
-                        delegate: 'CPU'
-                    },
-                    runningMode: 'VIDEO',
-                    minDetectionConfidence: 0.6
-                }
-            );
-
-        return registerFaceDetector;
-
-    } finally {
-        registerDetectorLoading = false;
     }
+
+    if (window.faceModelsReady) {
+        const ready = await window.faceModelsReady;
+
+        if (!ready) {
+            throw new Error(
+                'Model face-api.js gagal dimuat. Periksa folder models.'
+            );
+        }
+    } else {
+        await Promise.all([
+            faceapi.nets.tinyFaceDetector.loadFromUri(
+                './models/tiny_face_detector'
+            ),
+
+            faceapi.nets.faceLandmark68Net.loadFromUri(
+                './models/face_landmark_68'
+            ),
+
+            faceapi.nets.faceRecognitionNet.loadFromUri(
+                './models/face_recognition'
+            )
+        ]);
+    }
+
+    if (
+        !faceapi.nets.tinyFaceDetector.isLoaded ||
+        !faceapi.nets.faceLandmark68Net.isLoaded ||
+        !faceapi.nets.faceRecognitionNet.isLoaded
+    ) {
+        throw new Error(
+            'Salah satu model deteksi atau pengenalan wajah belum siap.'
+        );
+    }
+
+    registerModelsReady = true;
+    return true;
+}
+
+function registerDetectorOptions() {
+    return new faceapi.TinyFaceDetectorOptions({
+        inputSize: 320,
+        scoreThreshold: 0.5
+    });
 }
 
 // =====================================================
@@ -178,8 +227,20 @@ async function startRegisterCamera() {
             audio: false
         });
 
+        // Periksa kembali persetujuan setelah izin kamera diberikan.
+        if (!faceConsent || !faceConsent.checked) {
+            stream.getTracks().forEach(track => track.stop());
+
+            registerCameraStatus.textContent =
+                'Persetujuan dibatalkan. Kamera tidak diaktifkan.';
+            return;
+        }
+
         registerFaceStream = stream;
         registerFaceVideo.srcObject = stream;
+
+        // Atur tampilan kamera agar tidak terbalik.
+        setRegisterCameraNoMirror();
 
         await new Promise((resolve, reject) => {
             if (registerFaceVideo.readyState >= 1) {
@@ -202,7 +263,11 @@ async function startRegisterCamera() {
                     'loadedmetadata',
                     onLoaded
                 );
-                registerFaceVideo.removeEventListener('error', onError);
+
+                registerFaceVideo.removeEventListener(
+                    'error',
+                    onError
+                );
             };
 
             registerFaceVideo.addEventListener(
@@ -224,6 +289,9 @@ async function startRegisterCamera() {
 
         await registerFaceVideo.play();
 
+        // Terapkan ulang setelah video mulai diputar.
+        setRegisterCameraNoMirror();
+
         if (!stream.active || registerFaceVideo.srcObject !== stream) {
             throw new Error('Kamera terhenti saat video mulai diputar.');
         }
@@ -237,15 +305,16 @@ async function startRegisterCamera() {
         }
 
         registerCameraStatus.textContent =
-            'Kamera aktif. Memuat model deteksi wajah...';
+            'Kamera aktif. Memuat model Face ID...';
 
         try {
-            await loadRegisterFaceDetector();
-        } catch (error) {
-            console.error('Model MediaPipe gagal dimuat:', error);
+            await loadRegisterFaceModels();
 
-            registerCameraStatus.textContent =
-                'Kamera aktif, tetapi model deteksi wajah gagal dimuat. Periksa koneksi internet.';
+        } catch (error) {
+            console.error('Model face-api.js gagal dimuat:', error);
+
+            registerCameraStatus.textContent = error.message;
+            stopRegisterCamera();
             return;
         }
 
@@ -266,12 +335,19 @@ async function startRegisterCamera() {
         if (error.name === 'NotAllowedError') {
             registerCameraStatus.textContent =
                 'Izin kamera ditolak. Izinkan akses kamera melalui browser.';
+
         } else if (error.name === 'NotFoundError') {
             registerCameraStatus.textContent =
                 'Kamera tidak ditemukan.';
+
         } else if (error.name === 'NotReadableError') {
             registerCameraStatus.textContent =
                 'Kamera sedang digunakan aplikasi lain.';
+
+        } else if (error.name === 'AbortError') {
+            registerCameraStatus.textContent =
+                'Kamera terhenti saat dimuat. Silakan aktifkan kembali.';
+
         } else {
             registerCameraStatus.textContent =
                 error.message || 'Kamera gagal diaktifkan.';
@@ -287,28 +363,40 @@ async function startRegisterCamera() {
 // =====================================================
 
 function startRegisterFaceDetection() {
-    if (!registerFaceDetector || !registerFaceVideo) return;
+    if (!window.faceapi || !registerFaceVideo) return;
 
     registerFaceDetected = false;
 
-    function detectFrame() {
-        if (
-            !registerFaceStream ||
-            !registerFaceStream.active ||
-            registerFaceVideo.readyState < 2
-        ) {
+    const detectFrame = async () => {
+        // Hentikan proses jika kamera sudah mati.
+        if (!registerFaceStream || !registerFaceStream.active) {
+            registerDetectionAnimation = null;
+            return;
+        }
+
+        // Tunggu sampai video siap.
+        if (registerFaceVideo.readyState < 2) {
             registerDetectionAnimation =
                 requestAnimationFrame(detectFrame);
             return;
         }
 
+        // Hindari proses deteksi yang berjalan bersamaan.
+        if (registerDetectionBusy) {
+            registerDetectionAnimation =
+                requestAnimationFrame(detectFrame);
+            return;
+        }
+
+        registerDetectionBusy = true;
+
         try {
-            const result = registerFaceDetector.detectForVideo(
+            const detections = await faceapi.detectAllFaces(
                 registerFaceVideo,
-                performance.now()
+                registerDetectorOptions()
             );
 
-            const detections = result.detections || [];
+            if (!registerFaceStream?.active) return;
 
             registerFaceDetected = false;
 
@@ -321,10 +409,10 @@ function startRegisterFaceDetection() {
                     'Terdeteksi lebih dari satu wajah. Pastikan hanya satu orang di depan kamera.';
 
             } else {
-                const box = detections[0].boundingBox;
+                const box = detections[0].box;
 
-                const centerX = box.originX + box.width / 2;
-                const centerY = box.originY + box.height / 2;
+                const centerX = box.x + box.width / 2;
+                const centerY = box.y + box.height / 2;
 
                 const normalizedX =
                     centerX / registerFaceVideo.videoWidth;
@@ -342,7 +430,8 @@ function startRegisterFaceDetection() {
                     registerFaceDetected = true;
 
                     registerCameraStatus.textContent =
-                        'Wajah terdeteksi! Posisi wajah sudah berada di tengah bingkai.';
+                        'Wajah terdeteksi. Posisi sudah sesuai. Lanjutkan registrasi.';
+
                 } else {
                     registerCameraStatus.textContent =
                         'Wajah terdeteksi. Posisikan wajah lebih ke tengah bingkai.';
@@ -352,15 +441,67 @@ function startRegisterFaceDetection() {
         } catch (error) {
             console.error('Kesalahan deteksi wajah:', error);
 
+            registerFaceDetected = false;
+
             registerCameraStatus.textContent =
                 'Terjadi kesalahan saat mendeteksi wajah.';
-        }
 
-        registerDetectionAnimation =
-            requestAnimationFrame(detectFrame);
-    }
+        } finally {
+            registerDetectionBusy = false;
+
+            if (registerFaceStream?.active) {
+                registerDetectionAnimation =
+                    requestAnimationFrame(detectFrame);
+            }
+        }
+    };
 
     detectFrame();
+}
+
+// =====================================================
+// EKSTRAKSI FACE DESCRIPTOR
+// =====================================================
+
+async function captureRegisterFaceDescriptor() {
+    if (
+        !registerFaceStream?.active ||
+        !registerFaceVideo ||
+        registerFaceVideo.readyState < 2
+    ) {
+        throw new Error(
+            'Kamera belum siap. Aktifkan kamera kembali.'
+        );
+    }
+
+    await loadRegisterFaceModels();
+
+    const result = await faceapi
+        .detectSingleFace(
+            registerFaceVideo,
+            registerDetectorOptions()
+        )
+        .withFaceLandmarks()
+        .withFaceDescriptor();
+
+    if (!result) {
+        throw new Error(
+            'Wajah tidak berhasil dipindai. Posisikan wajah di tengah kamera.'
+        );
+    }
+
+    const descriptor = Array.from(result.descriptor);
+
+    if (
+        descriptor.length !== 128 ||
+        descriptor.some(value => !Number.isFinite(value))
+    ) {
+        throw new Error(
+            'Face Descriptor tidak valid. Silakan pindai ulang.'
+        );
+    }
+
+    return descriptor;
 }
 
 // =====================================================
@@ -382,9 +523,11 @@ function stopRegisterCamera() {
     }
 
     registerFaceDetected = false;
+    registerDetectionBusy = false;
 
     if (registerFaceVideo) {
         registerFaceVideo.srcObject = null;
+        setRegisterCameraNoMirror();
     }
 
     if (registerCameraPlaceholder) {
@@ -397,7 +540,7 @@ function stopRegisterCamera() {
 }
 
 // =====================================================
-// PERSETUJUAN KAMERA
+// PERSETUJUAN KAMERA DAN DATA WAJAH
 // =====================================================
 
 if (faceConsent) {
@@ -409,6 +552,7 @@ if (faceConsent) {
                 registerCameraStatus.textContent =
                     'Persetujuan dibatalkan. Kamera telah dimatikan.';
             }
+
         } else if (registerCameraStatus) {
             registerCameraStatus.textContent =
                 'Persetujuan diberikan. Klik Aktifkan Kamera.';
@@ -447,7 +591,9 @@ function showRegisterError(message) {
 // =====================================================
 
 function showRegisterSuccess() {
-    const oldModal = document.getElementById('register-success-modal');
+    const oldModal = document.getElementById(
+        'register-success-modal'
+    );
 
     if (oldModal) oldModal.remove();
 
@@ -506,7 +652,7 @@ function showRegisterSuccess() {
                 font-size: 14px;
                 color: #555555;
                 line-height: 1.5;
-            ">Akun kamu berhasil didaftarkan.</p>
+            ">Akun dan data Face ID kamu berhasil didaftarkan.</p>
 
             <button
                 type="button"
@@ -533,7 +679,9 @@ function showRegisterSuccess() {
 }
 
 function closeRegisterSuccess() {
-    const modal = document.getElementById('register-success-modal');
+    const modal = document.getElementById(
+        'register-success-modal'
+    );
 
     if (modal) modal.remove();
 
@@ -570,7 +718,7 @@ if (registerForm) {
             'button[type="submit"], input[type="submit"]'
         );
 
-        // Periksa kelengkapan data
+        // Periksa kelengkapan data.
         if (
             !name || !nisn || !induk || !phone ||
             !address || !school || !major || !unit ||
@@ -582,7 +730,7 @@ if (registerForm) {
             return;
         }
 
-        // Validasi email
+        // Validasi email.
         const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
         if (!emailPattern.test(email)) {
@@ -590,7 +738,7 @@ if (registerForm) {
             return;
         }
 
-        // Validasi password
+        // Validasi password.
         if (
             pass.length < 6 ||
             !/[A-Z]/.test(pass) ||
@@ -602,7 +750,7 @@ if (registerForm) {
             return;
         }
 
-        // Validasi periode PKL
+        // Validasi periode PKL.
         if (new Date(end) < new Date(start)) {
             showRegisterError(
                 'Tanggal selesai PKL tidak boleh sebelum tanggal mulai.'
@@ -610,15 +758,15 @@ if (registerForm) {
             return;
         }
 
-        // Persetujuan kamera
+        // Persetujuan kamera dan data wajah.
         if (!faceConsent || !faceConsent.checked) {
             showRegisterError(
-                'Mohon setujui penggunaan kamera untuk melanjutkan.'
+                'Mohon setujui penggunaan dan penyimpanan data wajah untuk verifikasi absensi.'
             );
             return;
         }
 
-        // Kamera harus aktif
+        // Kamera harus aktif.
         if (!registerFaceStream || !registerFaceStream.active) {
             showRegisterError(
                 'Aktifkan kamera terlebih dahulu.'
@@ -626,29 +774,13 @@ if (registerForm) {
             return;
         }
 
-        // Wajah harus terdeteksi
+        // Wajah harus terdeteksi.
         if (!registerFaceDetected) {
             showRegisterError(
                 'Wajah belum terdeteksi. Posisikan wajah di tengah kamera.'
             );
             return;
         }
-
-        // Data disesuaikan dengan api/register.php
-        const dataRegistrasi = {
-            nama: name,
-            nisn: nisn,
-            nis: induk,
-            no_hp: phone,
-            alamat: address,
-            asal_sekolah: school,
-            jurusan: major,
-            unit: unit,
-            tanggal_mulai: start,
-            tanggal_selesai: end,
-            email: email,
-            password: pass
-        };
 
         try {
             if (submitButton) {
@@ -659,17 +791,50 @@ if (registerForm) {
                 submitButton.textContent = 'Memproses...';
             }
 
+            // Ambil Face Descriptor terbaru.
+            registerCameraStatus.textContent =
+                'Mengambil data Face ID...';
+
+            const faceDescriptor =
+                await captureRegisterFaceDescriptor();
+
+            // Data registrasi dan Face ID.
+            const dataRegistrasi = {
+                nama: name,
+                nisn: nisn,
+                nis: induk,
+                no_hp: phone,
+                alamat: address,
+                asal_sekolah: school,
+                jurusan: major,
+                unit: unit,
+                tanggal_mulai: start,
+                tanggal_selesai: end,
+                email: email,
+                password: pass,
+
+                face_descriptor: faceDescriptor,
+                face_consent: true
+            };
+
             const alertBox = document.getElementById('reg-alert');
 
             if (alertBox) {
                 alertBox.classList.add('hidden');
             }
 
+            registerCameraStatus.textContent =
+                'Mengirim data registrasi dan Face ID...';
+
             const response = await fetch('api/register.php', {
                 method: 'POST',
+
                 headers: {
                     'Content-Type': 'application/json'
                 },
+
+                credentials: 'same-origin',
+
                 body: JSON.stringify(dataRegistrasi)
             });
 
@@ -682,7 +847,7 @@ if (registerForm) {
                 );
             }
 
-            // Popup hanya muncul jika database berhasil menyimpan data
+            // Popup muncul jika database berhasil menyimpan.
             stopRegisterCamera();
             showRegisterSuccess();
 

@@ -25,6 +25,20 @@
       object-fit: cover;
       display: block;
     }
+    /* Preview kamera dibuat mirror seperti tampilan kamera depan.
+       Berlaku untuk registrasi, absen masuk, dan absen pulang. */
+    #register-camera,
+    #registerFaceVideo,
+    #attendance-camera {
+      transform: scaleX(-1) !important;
+      -webkit-transform: scaleX(-1) !important;
+      scale: none !important;
+      rotate: none !important;
+      direction: ltr !important;
+      object-fit: cover;
+      object-position: center;
+      transform-origin: center center;
+    }
     .face-camera-placeholder {
       position: absolute;
       inset: 0;
@@ -438,7 +452,7 @@
           <div class="flex flex-col gap-0.5">
             <span class="text-label-md text-light-on-surface">Pendaftaran Face ID</span>
             <p class="text-body-sm text-light-on-surface-variant">
-              Aktifkan kamera dan posisikan wajah di tengah bingkai. Tahap ini baru menampilkan kamera, belum menyimpan atau mencocokkan data wajah.
+              Aktifkan kamera dan posisikan wajah di tengah bingkai. Sistem akan mengambil Face Descriptor, mengenkripsinya, dan menyimpannya untuk keperluan verifikasi absensi.
             </p>
           </div>
 
@@ -451,8 +465,10 @@
           </div>
 
           <label class="flex items-start gap-2 text-body-sm text-light-on-surface">
-            <input id="face-consent" type="checkbox" class="mt-1 rounded border-light-outline text-light-primary focus:ring-light-primary">
-            <span>Saya menyetujui penggunaan kamera untuk proses pendaftaran Face ID.</span>
+          <input id="face-consent" type="checkbox" class="mt-1 rounded border-light-outline text-light-primary focus:ring-light-primary">
+           <span>
+            Saya menyetujui pemrosesan dan penyimpanan data biometrik wajah yang telah dienkripsi untuk keperluan verifikasi absensi.
+          </span>
           </label>
 
           <button type="button" onclick="startRegisterCamera()" class="w-full min-h-[44px] rounded-md bg-light-primary text-light-on-primary text-label-md hover:bg-light-primary-container transition-colors">
