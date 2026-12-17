@@ -224,14 +224,32 @@ if (loginForm) {
         );
       }
 
-      // Menyimpan nama siswa untuk tampilan aplikasi
-      sessionStorage.setItem(
-        'namaSiswa',
-        hasil.data.nama
-      );
+      // Menyimpan nama akun
+sessionStorage.setItem(
+  'namaSiswa',
+  hasil.data.nama || ''
+);
 
-      // Masuk dashboard setelah login berhasil
-      window.location.hash = '#dashboard';
+// Menyimpan jenis akun
+sessionStorage.setItem(
+  'role',
+  hasil.data.role || ''
+);
+
+// Mengarahkan sesuai jenis akun
+if (hasil.data.role === 'admin') {
+
+  window.location.hash = '#admin';
+
+} else if (hasil.data.role === 'siswa') {
+
+  window.location.hash = '#dashboard';
+
+} else {
+
+  showLoginError('Jenis akun tidak dikenali.');
+
+}
 
     } catch (error) {
 

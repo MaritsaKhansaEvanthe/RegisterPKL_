@@ -140,7 +140,8 @@ const SCREENS = [
   "absensi",
   "catatan",
   "profil",
-  "rekap"
+  "rekap",
+  "admin"
 ];
 
 let splashTimer = null;

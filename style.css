@@ -161,3 +161,47 @@ video#attendance-camera {
     opacity: 0.5;
     cursor: not-allowed;
 }
+
+/* ===== DASHBOARD ADMIN ===== */
+
+.admin-menu {
+    min-height: 44px;
+    padding: 10px;
+    border: 1px solid #d5ded7;
+    border-radius: 8px;
+    background: white;
+    color: #245b3c;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.admin-menu.active {
+    background: #005f32;
+    color: white;
+    border-color: #005f32;
+}
+
+[data-admin-section] table th,
+[data-admin-section] table td {
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+    white-space: nowrap;
+}
+
+.btn-setujui,
+.btn-tolak {
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    margin: 2px;
+}
+
+.btn-setujui {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.btn-tolak {
+    background: #fee2e2;
+    color: #991b1b;
+}

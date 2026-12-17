@@ -1,24 +1,16 @@
 
 <?php
-// ========================================
-// LOGIN SISWA SIMPEL PKL
-// Memeriksa akun dari database
-// ========================================
-
 require_once "config.php";
 
-// Memulai session login
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// Hanya menerima POST
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     http_response_code(405);
     responseJSON(false, "Metode request tidak diizinkan.");
 }
 
-// Mengambil data dari JavaScript
 $data = json_decode(file_get_contents("php://input"), true);
 
 if (!is_array($data)) {
@@ -26,7 +18,6 @@ if (!is_array($data)) {
     responseJSON(false, "Data login tidak valid.");
 }
 
-// Mengambil username dan password
 $username = trim($data["username"] ?? "");
 $passwordUser = $data["password"] ?? "";
 
@@ -36,8 +27,34 @@ if ($username === "" || $passwordUser === "") {
 }
 
 try {
+    // LOGIN ADMIN
+    $sqlAdmin = "SELECT IdAdmin, Nama, Username, Password, Level
+                 FROM administrator
+                 WHERE Username = ?
+                 LIMIT 1";
 
-    // Mencari akun siswa berdasarkan username
+    $stmtAdmin = $koneksi->prepare($sqlAdmin);
+    $stmtAdmin->execute([$username]);
+    $admin = $stmtAdmin->fetch();
+
+    if ($admin && password_verify($passwordUser, $admin["Password"])) {
+        session_regenerate_id(true);
+
+        $_SESSION["login"] = true;
+        $_SESSION["role"] = "admin";
+        $_SESSION["id_admin"] = (int) $admin["IdAdmin"];
+        $_SESSION["nama"] = $admin["Nama"];
+        $_SESSION["username"] = $admin["Username"];
+        $_SESSION["level"] = (int) $admin["Level"];
+
+        responseJSON(true, "Login admin berhasil!", [
+            "role" => "admin",
+            "nama" => $admin["Nama"],
+            "username" => $admin["Username"]
+        ]);
+    }
+
+    // LOGIN SISWA (tetap seperti sistem sebelumnya)
     $sql = "
         SELECT
             l.IdLogin,
@@ -55,47 +72,33 @@ try {
 
     $stmt = $koneksi->prepare($sql);
     $stmt->execute([$username]);
-
     $akun = $stmt->fetch();
 
-    // Memeriksa apakah akun ditemukan
-    if (!$akun) {
+    if (!$akun || !password_verify($passwordUser, $akun["Password"])) {
         http_response_code(401);
         responseJSON(false, "Username atau password salah.");
     }
 
-    // Memeriksa password dengan password hash
-    if (!password_verify($passwordUser, $akun["Password"])) {
-        http_response_code(401);
-        responseJSON(false, "Username atau password salah.");
-    }
-
-    // Membuat session baru setelah login berhasil
     session_regenerate_id(true);
 
     $_SESSION["login"] = true;
+    $_SESSION["role"] = "siswa";
     $_SESSION["id_login"] = $akun["IdLogin"];
     $_SESSION["id_siswa"] = $akun["IdSiswa"];
     $_SESSION["nama"] = $akun["Nama"];
     $_SESSION["username"] = $akun["Username"];
     $_SESSION["level"] = (int) $akun["Level"];
 
-    responseJSON(
-        true,
-        "Login berhasil!",
-        [
-            "id_siswa" => $akun["IdSiswa"],
-            "nama" => $akun["Nama"],
-            "username" => $akun["Username"]
-        ]
-    );
+    responseJSON(true, "Login berhasil!", [
+        "role" => "siswa",
+        "id_siswa" => $akun["IdSiswa"],
+        "nama" => $akun["Nama"],
+        "username" => $akun["Username"]
+    ]);
 
 } catch (PDOException $e) {
-
     error_log("Login SIMPEL PKL: " . $e->getMessage());
-
     http_response_code(500);
-
     responseJSON(false, "Terjadi kesalahan pada server.");
 }
 ?>

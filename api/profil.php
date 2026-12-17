@@ -10,14 +10,17 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// Memastikan siswa sudah login
+// Memastikan yang login adalah siswa
 if (
     !isset($_SESSION["login"]) ||
     $_SESSION["login"] !== true ||
+    !isset($_SESSION["role"]) ||
+    $_SESSION["role"] !== "siswa" ||
     !isset($_SESSION["id_siswa"])
 ) {
     http_response_code(401);
-    responseJSON(false, "Silakan login terlebih dahulu.");
+    responseJSON(false, "Silakan login sebagai siswa terlebih dahulu.");
+    exit;
 }
 
 try {
