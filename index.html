@@ -1554,6 +1554,80 @@
 </section>
 
 
+
+<!-- =====================================
+     HALAMAN ADMIN SIMPEL PKL
+     Ditambahkan tanpa menghapus halaman siswa
+===================================== -->
+<section class="screen hidden" data-screen="admin">
+  <div class="min-h-screen w-full bg-light-surface flex flex-col">
+    <header class="sticky top-0 z-30 bg-light-primary text-light-on-primary p-4 flex items-center justify-between">
+      <div>
+        <h1 class="font-headline text-title-lg">SIMPEL PKL</h1>
+        <p class="text-body-sm">Panel Administrator</p>
+      </div>
+      <button type="button" onclick="fetch('api/logout.php',{method:'POST',credentials:'same-origin'}).finally(()=>{sessionStorage.clear();location.hash='#login';location.reload();})" class="px-4 py-2 rounded-md bg-light-primary-container text-light-on-primary text-sm">Keluar</button>
+    </header>
+
+    <main class="w-full max-w-6xl mx-auto p-4 flex flex-col gap-5">
+      <section>
+        <h2 class="text-2xl font-bold">Dashboard Admin</h2>
+        <p class="text-sm text-light-on-surface-variant">Kelola data peserta PKL RSUD Prof. Dr. Margono Soekarjo.</p>
+      </section>
+
+      <nav aria-label="Menu admin" class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+        <button type="button" data-admin-view="dashboard" class="admin-menu active">Dashboard</button>
+        <button type="button" data-admin-view="siswa" class="admin-menu">Data Siswa</button>
+        <button type="button" data-admin-view="absensi" class="admin-menu">Absensi</button>
+        <button type="button" data-admin-view="catatan" class="admin-menu">Catatan</button>
+        <button type="button" data-admin-view="izin" class="admin-menu">Pengajuan Izin</button>
+      </nav>
+
+      <section data-admin-section="dashboard">
+        <h3 class="text-lg font-bold mb-3">Ringkasan Data</h3>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <div class="p-4 rounded-lg border bg-white"><p class="text-sm">Total Siswa</p><p id="stat-total" class="text-3xl font-bold">0</p></div>
+          <div class="p-4 rounded-lg border bg-white"><p class="text-sm">Hadir Hari Ini</p><p id="stat-hadir" class="text-3xl font-bold">0</p></div>
+          <div class="p-4 rounded-lg border bg-white"><p class="text-sm">Catatan Menunggu</p><p id="stat-catatan" class="text-3xl font-bold">0</p></div>
+          <div class="p-4 rounded-lg border bg-white"><p class="text-sm">Izin Menunggu</p><p id="stat-izin" class="text-3xl font-bold">0</p></div>
+        </div>
+      </section>
+
+      <section data-admin-section="siswa" class="hidden">
+        <h3 class="text-lg font-bold mb-3">Data Siswa PKL</h3>
+        <div class="overflow-x-auto rounded-lg border bg-white"><table class="w-full text-sm text-left">
+          <thead class="bg-light-surface-container-low"><tr><th class="p-3">NIS</th><th class="p-3">Nama</th><th class="p-3">Asal Sekolah</th><th class="p-3">Jurusan</th><th class="p-3">No. HP</th><th class="p-3">Unit</th><th class="p-3">Tanggal Mulai</th></tr></thead>
+          <tbody id="admin-siswa-body"></tbody>
+        </table></div>
+      </section>
+
+      <section data-admin-section="absensi" class="hidden">
+        <h3 class="text-lg font-bold mb-3">Rekap Absensi</h3>
+        <div class="overflow-x-auto rounded-lg border bg-white"><table class="w-full text-sm text-left">
+          <thead class="bg-light-surface-container-low"><tr><th class="p-3">Nama</th><th class="p-3">Tanggal</th><th class="p-3">Jam Masuk</th><th class="p-3">Jam Keluar</th><th class="p-3">Status</th></tr></thead>
+          <tbody id="admin-absensi-body"></tbody>
+        </table></div>
+      </section>
+
+      <section data-admin-section="catatan" class="hidden">
+        <h3 class="text-lg font-bold mb-3">Verifikasi Catatan Kegiatan</h3>
+        <div class="overflow-x-auto rounded-lg border bg-white"><table class="w-full text-sm text-left">
+          <thead class="bg-light-surface-container-low"><tr><th class="p-3">Nama</th><th class="p-3">Tanggal</th><th class="p-3">Kegiatan</th><th class="p-3">Jam</th><th class="p-3">Status</th><th class="p-3">Aksi</th></tr></thead>
+          <tbody id="admin-catatan-body"></tbody>
+        </table></div>
+      </section>
+
+      <section data-admin-section="izin" class="hidden">
+        <h3 class="text-lg font-bold mb-3">Verifikasi Pengajuan Izin</h3>
+        <div class="overflow-x-auto rounded-lg border bg-white"><table class="w-full text-sm text-left">
+          <thead class="bg-light-surface-container-low"><tr><th class="p-3">Nama</th><th class="p-3">Jenis Izin</th><th class="p-3">Mulai</th><th class="p-3">Selesai</th><th class="p-3">Status</th><th class="p-3">Aksi</th></tr></thead>
+          <tbody id="admin-izin-body"></tbody>
+        </table></div>
+      </section>
+    </main>
+  </div>
+</section>
+
 <script src="login.js"></script>
 
 <!-- Face API.js browser build -->
@@ -1590,6 +1664,7 @@
 <script src="rekap.js"></script>
 <script src="logo.js"></script>
 <script src="app.js"></script>
+<script src="admin.js"></script>
 <script src="notifikasi.js"></script>
 
 </body>
