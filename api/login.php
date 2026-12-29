@@ -19,6 +19,7 @@ if (!is_array($data)) {
 
 $identifier   = trim($data["username"] ?? $data["email"] ?? "");
 $passwordUser = $data["password"] ?? "";
+$loginType = $data["login_type"] ?? "siswa";
 
 if ($identifier === "" || $passwordUser === "") {
     http_response_code(400);
@@ -33,11 +34,28 @@ try {
                    AND Level = 1
                  LIMIT 1";
 
+    // =====================================
+    // LOGIN KHUSUS ADMIN
+    // =====================================
+    if ($loginType === "admin") {
+
+        $sqlAdmin = "SELECT IdAdmin, Nama, Username, Password, Level
+                     FROM administrator
+                     WHERE Username = ?
+                     LIMIT 1";
+
     $stmtAdmin = $koneksi->prepare($sqlAdmin);
     $stmtAdmin->execute([$identifier, $identifier]);
     $admin = $stmtAdmin->fetch();
+        $stmtAdmin = $koneksi->prepare($sqlAdmin);
+        $stmtAdmin->execute([$username]);
+        $admin = $stmtAdmin->fetch();
 
-    if ($admin && password_verify($passwordUser, $admin["Password"])) {
+        if (!$admin || !password_verify($passwordUser, $admin["Password"])) {
+            http_response_code(401);
+            responseJSON(false, "Username atau password admin salah.");
+        }
+
         session_regenerate_id(true);
 
         $_SESSION["login"]    = true;
@@ -73,6 +91,21 @@ try {
           AND l.Level = 2
         LIMIT 1
     ";
+    // =====================================
+    // LOGIN SISWA
+    // =====================================
+    $sql = "SELECT
+                l.IdLogin,
+                l.Username,
+                l.Password,
+                l.Level,
+                l.IdSiswa,
+                s.Nama
+            FROM login l
+            INNER JOIN siswa s ON l.IdSiswa = s.IdSiswa
+            WHERE l.Username = ?
+            AND l.Level = 2
+            LIMIT 1";
 
     $stmt = $koneksi->prepare($sql);
     $stmt->execute([$identifier]);
@@ -102,7 +135,9 @@ try {
     ]);
 
 } catch (PDOException $e) {
+
     error_log("Login SIMPEL PKL: " . $e->getMessage());
+
     http_response_code(500);
     responseJSON(false, "Terjadi kesalahan pada server.");
 }

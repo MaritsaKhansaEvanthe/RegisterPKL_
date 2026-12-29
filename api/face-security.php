@@ -6,7 +6,7 @@
 
 function getFaceEncryptionKey(): string
 {
-    $keyPath = "C:/laragon/private/face_key.php";
+    $keyPath = "C:/xampp/private/face_key.php";
 
     if (!is_file($keyPath)) {
         throw new RuntimeException("Kunci enkripsi Face ID tidak ditemukan.");
