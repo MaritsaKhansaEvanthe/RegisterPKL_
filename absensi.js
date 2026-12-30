@@ -482,6 +482,9 @@ async function saveAttendance() {
             successModal.classList.remove('hidden');
         }
 
+        // Perbarui ringkasan kehadiran dashboard
+         await loadAttendanceSummary();
+
         /* ===== FEEDBACK HALAMAN ===== */
         const feedback =
             document.getElementById('absensi-feedback');
@@ -545,7 +548,14 @@ async function saveAttendance() {
             'text-light-error'
         );
 
-        alert(error.message);
+        if (
+             error.message &&
+              error.message.toLowerCase().includes("sudah melakukan absen masuk")
+)          {
+             tampilkanPopupAbsenSudah();
+} else {
+            tampilkanPopupAbsensi(error.message || "Terjadi kesalahan saat menyimpan absensi.");
+    }
 
     } finally {
         attendanceSaving = false;
@@ -684,3 +694,109 @@ window.addEventListener('hashchange', function () {
 window.addEventListener('beforeunload', function () {
     stopAttendanceCamera();
 });
+
+/* =====================================================
+   RINGKASAN KEHADIRAN DASHBOARD
+   Mengambil data asli dari database
+===================================================== */
+
+async function loadAttendanceSummary() {
+    const hadirElement = document.getElementById('summary-hadir');
+    const izinElement = document.getElementById('summary-izin');
+    const persentaseElement = document.getElementById('summary-persentase');
+    const tanggalElement = document.getElementById('attendance-summary-date');
+    const badgeElement = document.getElementById('attendance-summary-badge');
+
+    if (!hadirElement || !izinElement || !persentaseElement) {
+        return;
+    }
+
+    try {
+        const response = await fetch('api/absensi.php', {
+            method: 'GET',
+            credentials: 'same-origin',
+            cache: 'no-store'
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success || !result.data) {
+            throw new Error(
+                result.message || 'Gagal mengambil data kehadiran.'
+            );
+        }
+
+        const data = result.data;
+
+        hadirElement.textContent = data.hadir ?? 0;
+        izinElement.textContent = data.izin_sakit ?? 0;
+        persentaseElement.textContent = `${data.persentase ?? 0}%`;
+
+        if (tanggalElement) {
+            tanggalElement.textContent =
+                new Date().toLocaleDateString('id-ID', {
+                    weekday: 'long',
+                    day: '2-digit',
+                    month: 'short',
+                    year: 'numeric'
+                });
+        }
+
+        if (badgeElement) {
+            let status = data.status_hari_ini;
+            let warna = 'bg-light-surface-container-low text-light-on-surface-variant';
+            let icon = 'schedule';
+            let tulisan = 'Belum Absen';
+
+            if (status === 'Hadir') {
+                warna = 'bg-success-container text-on-success-container';
+                icon = 'check_circle';
+                tulisan = 'Hadir';
+            } else if (status === 'Izin' || status === 'Sakit') {
+                warna = 'bg-warning-container text-light-on-surface';
+                icon = 'info';
+                tulisan = status;
+            } else if (status === 'Alpa') {
+                warna = 'bg-light-surface-container-low text-light-on-surface-variant';
+                icon = 'cancel';
+                tulisan = 'Alpa';
+            }
+
+            badgeElement.className =
+                `inline-flex items-center gap-1 px-gutter-md py-1 rounded-full ${warna}`;
+
+            badgeElement.innerHTML = `
+                <span class="material-symbols-outlined text-[14px]">
+                    ${icon}
+                </span>
+                <span class="text-label-sm">${tulisan}</span>
+            `;
+        }
+
+    } catch (error) {
+        console.error('Gagal memuat ringkasan kehadiran:', error);
+
+        if (tanggalElement) {
+            tanggalElement.textContent = 'Data kehadiran belum tersedia';
+        }
+    }
+}
+
+// Muat ketika halaman pertama kali dibuka.
+document.addEventListener('DOMContentLoaded', loadAttendanceSummary);
+
+// Muat ulang ketika berpindah halaman.
+window.addEventListener('hashchange', function () {
+    if (window.location.hash === '#dashboard') {
+        loadAttendanceSummary();
+    }
+});
+function tampilkanPopupAbsenSudah() {
+    document.getElementById('popup-absen-sudah')
+        ?.classList.remove('hidden');
+}
+
+function tutupPopupAbsenSudah() {
+    document.getElementById('popup-absen-sudah')
+        ?.classList.add('hidden');
+}

@@ -6,11 +6,7 @@
 
 function getFaceEncryptionKey(): string
 {
-<<<<<<< HEAD
     $keyPath = "C:/xampp/private/face_key.php";
-=======
-$keyPath = "C:/xampp2/private/face_key.php";
->>>>>>> aa53799 (Fix admin login authentication and update login.js)
 
     if (!is_file($keyPath)) {
         throw new RuntimeException("Kunci enkripsi Face ID tidak ditemukan.");

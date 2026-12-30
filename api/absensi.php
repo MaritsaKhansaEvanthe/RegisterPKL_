@@ -12,14 +12,6 @@ session_start();
 date_default_timezone_set("Asia/Jakarta");
 
 // =====================================================
-// VALIDASI REQUEST
-// =====================================================
-
-if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-    http_response_code(405);
-    responseJSON(false, "Metode request tidak diizinkan.");
-}
-
 // =====================================================
 // VALIDASI LOGIN SISWA
 // =====================================================
@@ -35,6 +27,96 @@ if (
 }
 
 $idSiswa = (int) $_SESSION["id_siswa"];
+
+// =====================================================
+// GET: AMBIL RINGKASAN KEHADIRAN SISWA
+// =====================================================
+
+if ($_SERVER["REQUEST_METHOD"] === "GET") {
+    try {
+        $query = $koneksi->prepare("
+            SELECT
+                COUNT(*) AS TotalHari,
+
+                COALESCE(SUM(
+                    CASE WHEN Status = 'Hadir'
+                    THEN 1 ELSE 0 END
+                ), 0) AS TotalHadir,
+
+                COALESCE(SUM(
+                    CASE WHEN Status IN ('Izin', 'Sakit')
+                    THEN 1 ELSE 0 END
+                ), 0) AS TotalIzin,
+
+                COALESCE(SUM(
+                    CASE WHEN Status = 'Alpa'
+                    THEN 1 ELSE 0 END
+                ), 0) AS TotalAlpa
+
+            FROM absensi
+            WHERE IdSiswa = ?
+        ");
+
+        $query->execute([$idSiswa]);
+        $rekap = $query->fetch(PDO::FETCH_ASSOC);
+
+        $totalHari = (int) $rekap["TotalHari"];
+        $totalHadir = (int) $rekap["TotalHadir"];
+        $totalIzin = (int) $rekap["TotalIzin"];
+        $totalAlpa = (int) $rekap["TotalAlpa"];
+
+        $persentase = $totalHari > 0
+            ? round(($totalHadir / $totalHari) * 100)
+            : 0;
+
+        // Mengambil status absensi hari ini.
+        $queryHariIni = $koneksi->prepare("
+            SELECT Status, JamMasuk, JamKeluar
+            FROM absensi
+            WHERE IdSiswa = ?
+              AND Tanggal = ?
+            LIMIT 1
+        ");
+
+        $queryHariIni->execute([
+            $idSiswa,
+            date("Y-m-d")
+        ]);
+
+        $hariIni = $queryHariIni->fetch(PDO::FETCH_ASSOC);
+
+        responseJSON(
+            true,
+            "Ringkasan kehadiran berhasil diambil.",
+            [
+                "total_hari" => $totalHari,
+                "hadir" => $totalHadir,
+                "izin_sakit" => $totalIzin,
+                "alpa" => $totalAlpa,
+                "persentase" => $persentase,
+                "status_hari_ini" => $hariIni["Status"] ?? null,
+                "jam_masuk" => $hariIni["JamMasuk"] ?? null,
+                "jam_keluar" => $hariIni["JamKeluar"] ?? null
+            ]
+        );
+
+    } catch (Throwable $e) {
+        error_log("Error rekap absensi: " . $e->getMessage());
+
+        http_response_code(500);
+        responseJSON(false, "Gagal mengambil ringkasan kehadiran.");
+    }
+    exit;
+}
+
+// =====================================================
+// VALIDASI REQUEST POST
+// =====================================================
+
+if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    http_response_code(405);
+    responseJSON(false, "Metode request tidak diizinkan.");
+}
 
 // =====================================================
 // MEMBACA DATA JSON

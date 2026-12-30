@@ -552,45 +552,72 @@
         </div>
       </section>
 
-      <!-- Today's Quick Attendance Status -->
-      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
-        <header class="flex items-center justify-between gap-gutter-sm">
-          <div>
-            <h2 class="font-title text-title-md text-light-on-surface">Ringkasan Kehadiran</h2>
-            <p class="text-body-sm text-light-on-surface-variant">Minggu, 06 Des 2026 • Shift Pagi</p>
-          </div>
-          <span class="inline-flex items-center gap-1 px-gutter-md py-1 rounded-full bg-success-container text-on-success-container">
-            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
-            <span class="text-label-sm">Hadir</span>
-          </span>
-        </header>
+     <!-- Today's Quick Attendance Status -->
+<article data-component-id="card-action"
+  data-component-type="card"
+  data-component-variant="action"
+  class="w-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
 
-        <div class="grid grid-cols-3 gap-gutter-sm text-center">
-          <div class="rounded-md bg-light-surface-container-low p-gutter-sm">
-            <p class="font-headline text-headline-md text-light-primary tabular-nums">18</p>
-            <p class="text-body-sm text-light-on-surface-variant">Hadir</p>
-          </div>
-          <div class="rounded-md bg-light-surface-container-low p-gutter-sm">
-            <p class="font-headline text-headline-md text-warning tabular-nums">1</p>
-            <p class="text-body-sm text-light-on-surface-variant">Izin/Sakit</p>
-          </div>
-          <div class="rounded-md bg-light-surface-container-low p-gutter-sm">
-            <p class="font-headline text-headline-md text-light-on-surface tabular-nums">95%</p>
-            <p class="text-body-sm text-light-on-surface-variant">Kehadiran</p>
-          </div>
-        </div>
+  <header class="flex items-center justify-between gap-gutter-sm">
+    <div>
+      <h2 class="font-title text-title-md text-light-on-surface">
+        Ringkasan Kehadiran
+      </h2>
+      <p id="attendance-summary-date"
+        class="text-body-sm text-light-on-surface-variant">
+        Memuat data kehadiran...
+      </p>
+    </div>
 
-        <footer class="grid grid-cols-2 gap-gutter-sm">
-          <a href="#absensi" class="inline-flex items-center justify-center gap-1 min-h-[48px] px-gutter-md rounded-md bg-light-primary text-light-on-primary text-label-lg hover:bg-light-primary-container transition-colors">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
-            <span>Absen Masuk</span>
-          </a>
-          <a href="#catatan" class="inline-flex items-center justify-center gap-1 min-h-[48px] px-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-primary text-label-lg hover:bg-light-surface-variant transition-colors">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
-            <span>Isi Catatan</span>
-          </a>
-        </footer>
-      </article>
+    <span id="attendance-summary-badge"
+      class="inline-flex items-center gap-1 px-gutter-md py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant">
+      <span class="material-symbols-outlined text-[14px]">schedule</span>
+      <span class="text-label-sm">Memuat</span>
+    </span>
+  </header>
+
+  <div class="grid grid-cols-3 gap-gutter-sm text-center">
+
+    <div class="rounded-md bg-light-surface-container-low p-gutter-sm">
+      <p id="summary-hadir"
+        class="font-headline text-headline-md text-light-primary tabular-nums">
+        0
+      </p>
+      <p class="text-body-sm text-light-on-surface-variant">Hadir</p>
+    </div>
+
+    <div class="rounded-md bg-light-surface-container-low p-gutter-sm">
+      <p id="summary-izin"
+        class="font-headline text-headline-md text-warning tabular-nums">
+        0
+      </p>
+      <p class="text-body-sm text-light-on-surface-variant">Izin/Sakit</p>
+    </div>
+
+    <div class="rounded-md bg-light-surface-container-low p-gutter-sm">
+      <p id="summary-persentase"
+        class="font-headline text-headline-md text-light-on-surface tabular-nums">
+        0%
+      </p>
+      <p class="text-body-sm text-light-on-surface-variant">Kehadiran</p>
+    </div>
+
+  </div>
+
+  <footer class="grid grid-cols-2 gap-gutter-sm">
+    <a href="#absensi"
+      class="inline-flex items-center justify-center gap-1 min-h-[48px] px-gutter-md rounded-md bg-light-primary text-light-on-primary text-label-lg hover:bg-light-primary-container transition-colors">
+      <span class="material-symbols-outlined text-[18px]">login</span>
+      <span>Absen Masuk</span>
+    </a>
+
+    <a href="#catatan"
+      class="inline-flex items-center justify-center gap-1 min-h-[48px] px-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-primary text-label-lg hover:bg-light-surface-variant transition-colors">
+      <span class="material-symbols-outlined text-[18px]">add_circle</span>
+      <span>Isi Catatan</span>
+    </a>
+  </footer>
+</article>
 
       <!-- Latest Activity Card -->
       <section class="flex flex-col gap-gutter-sm">
@@ -1555,78 +1582,1346 @@
 
 
 
-<!-- =====================================
-     HALAMAN ADMIN SIMPEL PKL
-     Ditambahkan tanpa menghapus halaman siswa
-===================================== -->
+
+<!-- =====================================================
+     DASHBOARD ADMIN SIMPEL PKL
+     RSUD PROF. DR. MARGONO SOEKARJO
+===================================================== -->
+
 <section class="screen hidden" data-screen="admin">
-  <div class="min-h-screen w-full bg-light-surface flex flex-col">
-    <header class="sticky top-0 z-30 bg-light-primary text-light-on-primary p-4 flex items-center justify-between">
-      <div>
-        <h1 class="font-headline text-title-lg">SIMPEL PKL</h1>
-        <p class="text-body-sm">Panel Administrator</p>
+
+<style>
+/* ADMIN DESIGN */
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f5f8f7;
+  color: #1e293b;
+  font-family: inherit;
+}
+
+.admin-sidebar {
+  width: 260px;
+  min-width: 260px;
+  background: #ffffff;
+  border-right: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-logo {
+  padding: 25px 22px;
+  border-bottom: 1px solid #edf0f2;
+}
+
+.admin-logo h1 {
+  color: #087f5b;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: .5px;
+}
+
+.admin-logo p {
+  color: #94a3b8;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.admin-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  border-bottom: 1px solid #edf0f2;
+}
+
+.admin-avatar {
+  width: 43px;
+  height: 43px;
+  background: #d1fae5;
+  color: #047857;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-avatar span {
+  font-size: 25px;
+}
+
+.admin-profile strong {
+  font-size: 13px;
+}
+
+.admin-profile small {
+  display: block;
+  color: #94a3b8;
+  font-size: 11px;
+  margin-top: 3px;
+}
+
+.admin-nav {
+  padding: 20px 13px;
+  flex: 1;
+}
+
+.admin-nav-label {
+  font-size: 10px;
+  font-weight: 800;
+  color: #a0aab7;
+  letter-spacing: 1px;
+  padding: 0 12px;
+  margin-bottom: 12px;
+}
+
+.admin-nav button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  margin-bottom: 5px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748b;
+  text-align: left;
+  transition: .2s;
+}
+
+.admin-nav button span {
+  font-size: 20px;
+}
+
+.admin-nav button:hover,
+.admin-nav button.active {
+  background: #e8f7f0;
+  color: #07805a;
+}
+
+.admin-logout {
+  padding: 15px;
+  border-top: 1px solid #edf0f2;
+}
+
+.admin-logout button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  color: #dc2626;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 9px;
+}
+
+.admin-logout button:hover {
+  background: #fef2f2;
+}
+
+.admin-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-topbar {
+  height: 75px;
+  padding: 0 30px;
+  background: #fff;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.admin-topbar h2 {
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.admin-topbar p {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 3px;
+}
+
+.admin-content {
+  padding: 30px;
+  max-width: 1500px;
+  margin: auto;
+}
+
+.admin-heading {
+  margin-bottom: 25px;
+}
+
+.admin-heading h2 {
+  font-size: 25px;
+  font-weight: 800;
+  color: #172b25;
+}
+
+.admin-heading p {
+  font-size: 13px;
+  color: #94a3b8;
+  margin-top: 6px;
+}
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 17px;
+  margin-bottom: 25px;
+}
+
+.admin-card {
+  background: #fff;
+  border: 1px solid #e8eeeb;
+  border-radius: 14px;
+  padding: 21px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.025);
+}
+
+.admin-stat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.admin-stat-top p {
+  font-size: 12px;
+  color: #87938e;
+  font-weight: 600;
+}
+
+.admin-stat-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.admin-stat-icon span {
+  font-size: 23px;
+}
+
+.admin-card h3 {
+  font-size: 29px;
+  font-weight: 800;
+  margin-top: 17px;
+  color: #1e293b;
+}
+
+.admin-card small {
+  display: block;
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 5px;
+}
+
+.admin-panel {
+  display: none;
+}
+
+.admin-panel.active {
+  display: block;
+}
+
+.admin-box {
+  background: #fff;
+  border: 1px solid #e8eeeb;
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+
+.admin-box-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.admin-box-title h3 {
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.admin-box-title p {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 4px;
+}
+
+.admin-search {
+  padding: 10px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  outline: none;
+  font-size: 12px;
+  width: 240px;
+  background: white;
+}
+
+.admin-search:focus {
+  border-color: #10a36d;
+}
+
+.admin-table-wrap {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+.admin-table th {
+  background: #f8faf9;
+  color: #82908a;
+  padding: 14px;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.admin-table td {
+  padding: 15px 14px;
+  border-bottom: 1px solid #edf0f2;
+  font-size: 12px;
+  color: #475569;
+}
+
+.admin-table tbody tr:hover {
+  background: #fafdfb;
+}
+
+.admin-empty {
+  padding: 35px !important;
+  text-align: center !important;
+  color: #a0aaa5 !important;
+}
+
+.admin-badge {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  display: inline-block;
+}
+
+.badge-pending {
+  background: #fff7df;
+  color: #b7791f;
+}
+
+.badge-success {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.badge-rejected {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.admin-action {
+  padding: 7px 11px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.admin-green {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.admin-red {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.admin-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 15px;
+}
+
+.admin-shortcut {
+  padding: 19px;
+  border: 1px solid #e8eeeb;
+  border-radius: 12px;
+  background: #fff;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  text-align: left;
+}
+
+.admin-shortcut:hover {
+  border-color: #10a36d;
+  background: #f7fcf9;
+}
+
+.admin-shortcut-icon {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+}
+
+.admin-shortcut-icon span {
+  font-size: 23px;
+}
+
+.admin-shortcut strong {
+  font-size: 13px;
+}
+
+.admin-shortcut small {
+  display: block;
+  color: #94a3b8;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.admin-mobile-menu {
+  display: none;
+}
+
+.admin-recap-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 15px;
+}
+
+.admin-recap-item {
+  padding: 20px;
+  border: 1px solid #e8eeeb;
+  border-radius: 12px;
+  background: white;
+}
+
+.admin-recap-item p {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.admin-recap-item strong {
+  display: block;
+  font-size: 25px;
+  margin-top: 9px;
+}
+
+.admin-btn {
+  padding: 11px 16px;
+  border-radius: 9px;
+  background: #07805a;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-btn:hover {
+  background: #056747;
+}
+
+@media(max-width:1000px) {
+  .admin-stats {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+@media(max-width:767px) {
+  .admin-layout {
+    display: block;
+  }
+
+  .admin-sidebar {
+    width: 100%;
+    min-width: 0;
+    min-height: auto;
+    border-right: 0;
+  }
+
+  .admin-logo {
+    padding: 15px 18px;
+  }
+
+  .admin-profile,
+  .admin-logout {
+    display: none;
+  }
+
+  .admin-nav {
+    display: flex;
+    overflow-x: auto;
+    padding: 10px;
+    gap: 6px;
+  }
+
+  .admin-nav-label {
+    display: none;
+  }
+
+  .admin-nav button {
+    width: auto;
+    min-width: max-content;
+    padding: 10px;
+    margin: 0;
+    font-size: 11px;
+  }
+
+  .admin-topbar {
+    height: 65px;
+    padding: 0 17px;
+  }
+
+  .admin-content {
+    padding: 18px 13px;
+  }
+
+  .admin-heading h2 {
+    font-size: 21px;
+  }
+
+  .admin-stats {
+    gap: 10px;
+  }
+
+  .admin-card {
+    padding: 14px;
+  }
+
+  .admin-card h3 {
+    font-size: 24px;
+  }
+
+  .admin-shortcuts {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-recap-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-box {
+    padding: 15px;
+  }
+
+  .admin-search {
+    width: 100%;
+  }
+}
+
+/* DASHBOARD ADMIN MODERN — tidak mengubah tampilan menu lainnya */
+.admin-welcome {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 218px;
+  padding: 30px 36px;
+  margin-bottom: 30px;
+  border-radius: 20px;
+  color: #fff;
+  background: linear-gradient(118deg, #075b46 0%, #07805a 55%, #13a477 100%);
+  box-shadow: 0 12px 30px rgba(7,128,90,.13);
+}
+.admin-welcome-copy { position: relative; z-index: 2; max-width: 650px; }
+.admin-eyebrow, .admin-section-kicker {
+  display: inline-block; font-size: 9px; font-weight: 800;
+  letter-spacing: 1.45px;
+}
+.admin-eyebrow { color: #b8f3d9; margin-bottom: 10px; }
+.admin-welcome h2 { color: #fff; font-size: 29px; line-height: 1.2; font-weight: 800; }
+.admin-welcome p { color: rgba(255,255,255,.82); font-size: 12px; line-height: 1.8; margin-top: 9px; max-width: 510px; }
+.admin-welcome-button {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 19px;
+  padding: 10px 15px; border-radius: 9px; background: #fff; color: #087653;
+  font-size: 11px; font-weight: 800; transition: .2s;
+}
+.admin-welcome-button:hover { background: #eafff4; transform: translateY(-1px); }
+.admin-welcome-button span { font-size: 17px; }
+.admin-welcome-art { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 190px; min-width: 150px; height: 160px; color: #fff; }
+.admin-welcome-art > span { position: relative; z-index: 1; font-size: 76px; filter: drop-shadow(0 8px 10px rgba(0,0,0,.12)); }
+.admin-welcome-art small { position: relative; z-index: 1; font-size: 9px; letter-spacing: 2px; font-weight: 800; color: #d5ffeb; margin-top: 2px; }
+.admin-art-circle { position: absolute; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; }
+.admin-art-circle-one { width: 155px; height: 155px; }
+.admin-art-circle-two { width: 115px; height: 115px; background: rgba(255,255,255,.07); }
+.admin-dashboard-section-heading { display: flex; justify-content: space-between; align-items: end; gap: 12px; margin-bottom: 15px; }
+.admin-section-kicker { color: #0b956b; margin-bottom: 5px; }
+.admin-dashboard-section-heading h3 { font-size: 18px; font-weight: 800; color: #18352b; }
+.admin-dashboard-section-heading p { font-size: 11px; color: #94a3b8; margin-top: 3px; }
+.admin-live-label { display: inline-flex; align-items: center; gap: 7px; color: #71827a; font-size: 10px; font-weight: 700; padding: 7px 10px; background: #fff; border: 1px solid #e7eee9; border-radius: 20px; }
+.admin-live-label i { width: 7px; height: 7px; border-radius: 50%; background: #16a36f; }
+.admin-stats-modern { gap: 14px; margin-bottom: 25px; }
+.admin-stat-modern { position: relative; overflow: hidden; padding: 19px; border-radius: 15px; transition: transform .2s, box-shadow .2s; }
+.admin-stat-modern:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(15,50,35,.07); }
+.admin-stat-modern:after { content: ""; position: absolute; width: 75px; height: 75px; right: -30px; bottom: -35px; border-radius: 50%; background: currentColor; opacity: .045; }
+.admin-stat-modern .admin-stat-top { justify-content: space-between; }
+.admin-stat-symbol { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; background: currentColor; }
+.admin-stat-symbol span { font-size: 22px; color: #fff; }
+.admin-stat-caption { font-size: 9px; font-weight: 800; color: #87938e; text-transform: uppercase; letter-spacing: .5px; }
+.admin-stat-modern h3 { margin-top: 15px; font-size: 30px; line-height: 1; color: #1e293b; }
+.admin-stat-modern > p { margin-top: 8px; color: #475569; font-size: 12px; font-weight: 800; }
+.admin-stat-modern > small { margin-top: 4px; color: #9aa6a0; font-size: 10px; }
+.admin-stat-blue { color: #3982d8; border-top: 3px solid #3982d8; }
+.admin-stat-orange { color: #e59b31; border-top: 3px solid #e59b31; }
+.admin-stat-green { color: #159b70; border-top: 3px solid #159b70; }
+.admin-stat-purple { color: #8b70cf; border-top: 3px solid #8b70cf; }
+.admin-stat-blue .admin-stat-symbol { background: #3982d8; }
+.admin-stat-orange .admin-stat-symbol { background: #e59b31; }
+.admin-stat-green .admin-stat-symbol { background: #159b70; }
+.admin-stat-purple .admin-stat-symbol { background: #8b70cf; }
+.admin-dashboard-columns { display: grid; grid-template-columns: minmax(0,1.65fr) minmax(260px,.85fr); gap: 17px; align-items: stretch; }
+.admin-dashboard-columns .admin-box { margin-bottom: 0; padding: 22px; }
+.admin-shortcuts-modern { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 11px; }
+.admin-shortcut-modern { position: relative; min-width: 0; padding: 14px; border-radius: 12px; gap: 11px; }
+.admin-shortcut-modern .admin-shortcut-icon { width: 39px; height: 39px; min-width: 39px; border-radius: 10px; }
+.admin-shortcut-modern .admin-shortcut-icon span { font-size: 20px; }
+.admin-shortcut-modern strong { font-size: 11px; color: #263b32; }
+.admin-shortcut-modern small { font-size: 9px; line-height: 1.5; }
+.admin-shortcut-arrow { margin-left: auto; color: #a7b4ad; font-size: 17px; }
+.admin-shortcut-modern:hover .admin-shortcut-arrow { color: #07805a; transform: translateX(2px); }
+.admin-guide-box { background: linear-gradient(160deg,#fff 0%,#f8fcfa 100%); }
+.admin-guide-icon { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; background: #e4f7ed; color: #07805a; margin-bottom: 15px; }
+.admin-guide-icon span { font-size: 22px; }
+.admin-guide-box h3 { font-size: 16px; font-weight: 800; color: #1c352b; margin-top: 3px; }
+.admin-guide-box > p { color: #89978f; font-size: 10px; line-height: 1.7; margin-top: 6px; }
+.admin-workflow { margin-top: 18px; display: grid; gap: 14px; }
+.admin-workflow li { display: flex; gap: 10px; align-items: flex-start; }
+.admin-workflow li > span { display: grid; place-items: center; flex: 0 0 28px; height: 28px; border-radius: 8px; background: #e8f7ef; color: #07805a; font-size: 9px; font-weight: 800; }
+.admin-workflow strong { display: block; color: #43534b; font-size: 10px; }
+.admin-workflow small { display: block; color: #9aa69f; font-size: 9px; margin-top: 3px; line-height: 1.5; }
+@media(max-width:1000px) {
+  .admin-dashboard-columns { grid-template-columns: 1fr; }
+}
+@media(max-width:767px) {
+  .admin-welcome { min-height: 190px; padding: 23px 20px; border-radius: 15px; }
+  .admin-welcome h2 { font-size: 23px; }
+  .admin-welcome p { max-width: 100%; font-size: 11px; }
+  .admin-welcome-art { width: 90px; min-width: 75px; height: 120px; opacity: .8; }
+  .admin-welcome-art > span { font-size: 48px; }
+  .admin-art-circle-one { width: 95px; height: 95px; }
+  .admin-art-circle-two { width: 70px; height: 70px; }
+  .admin-dashboard-section-heading { align-items: flex-start; }
+  .admin-stats-modern { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .admin-stat-modern { padding: 13px; }
+  .admin-stat-caption { display: none; }
+  .admin-stat-modern h3 { font-size: 25px; }
+  .admin-stat-modern > p { font-size: 10px; }
+  .admin-stat-modern > small { font-size: 9px; }
+  .admin-dashboard-columns .admin-box { padding: 16px; }
+  .admin-shortcuts-modern { grid-template-columns: 1fr; }
+}
+
+
+/* SETTINGS ADMIN */
+.admin-settings-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:17px; align-items:start; }
+.admin-settings-wide { grid-column:1 / -1; }
+.admin-settings-title-icon { color:#0b956b; font-size:24px; }
+.admin-settings-avatar { display:flex; align-items:center; gap:13px; padding:15px; border:1px solid #e7f0eb; border-radius:12px; background:#f7fcf9; }
+.admin-settings-avatar > span { display:grid; place-items:center; width:48px; height:48px; border-radius:14px; background:#dff5e9; color:#087f5b; font-size:27px; }
+.admin-settings-avatar strong { display:block; color:#20372d; font-size:13px; }
+.admin-settings-avatar small { display:block; margin-top:4px; color:#91a097; font-size:10px; }
+.admin-settings-info { display:grid; gap:0; margin-top:13px; }
+.admin-settings-info > div { display:flex; justify-content:space-between; gap:12px; padding:11px 2px; border-bottom:1px solid #edf2ef; font-size:11px; }
+.admin-settings-info span { color:#8a9991; }
+.admin-settings-info strong { color:#40534a; text-align:right; }
+.admin-settings-note { margin-top:13px; padding:10px 12px; border-radius:9px; background:#f8faf9; color:#87958d; font-size:10px; line-height:1.7; }
+.admin-security-item { display:flex; align-items:flex-start; gap:11px; padding:12px 0; border-bottom:1px solid #eef2ef; }
+.admin-security-item:last-child { border-bottom:0; }
+.admin-settings-mini-icon { display:grid; place-items:center; flex:0 0 34px; height:34px; border-radius:10px; background:#e8f7ef; color:#07805a; }
+.admin-settings-mini-icon span { font-size:18px; }
+.admin-security-item strong { display:block; color:#40534a; font-size:11px; }
+.admin-security-item small { display:block; color:#95a199; font-size:10px; line-height:1.6; margin-top:3px; }
+.admin-preference-row { display:flex; justify-content:space-between; align-items:center; gap:15px; padding:14px 0; border-bottom:1px solid #edf2ef; }
+.admin-preference-row strong { display:block; color:#40534a; font-size:11px; }
+.admin-preference-row small { display:block; color:#95a199; font-size:10px; margin-top:4px; }
+.admin-switch { position:relative; display:inline-block; width:40px; height:23px; flex:0 0 40px; }
+.admin-switch input { opacity:0; width:0; height:0; }
+.admin-switch span { position:absolute; inset:0; cursor:pointer; border-radius:30px; background:#cbd5d1; transition:.2s; }
+.admin-switch span:before { content:""; position:absolute; width:17px; height:17px; left:3px; top:3px; border-radius:50%; background:#fff; transition:.2s; box-shadow:0 1px 3px #0002; }
+.admin-switch input:checked + span { background:#0b956b; }
+.admin-switch input:checked + span:before { transform:translateX(17px); }
+@media(max-width:767px) {
+  .admin-settings-grid { grid-template-columns:1fr; }
+  .admin-settings-wide { grid-column:auto; }
+}
+
+</style>
+
+<div class="admin-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar">
+
+    <div class="admin-logo">
+      <h1>SIMPEL PKL</h1>
+      <p>RSUD Prof. Dr. Margono Soekarjo</p>
+    </div>
+
+    <div class="admin-profile">
+      <div class="admin-avatar">
+        <span class="material-symbols-outlined">admin_panel_settings</span>
       </div>
-      <button type="button" onclick="fetch('api/logout.php',{method:'POST',credentials:'same-origin'}).finally(()=>{sessionStorage.clear();location.hash='#login';location.reload();})" class="px-4 py-2 rounded-md bg-light-primary-container text-light-on-primary text-sm">Keluar</button>
+      <div>
+        <strong id="admin-nama">Administrator</strong>
+        <small>Administrator</small>
+      </div>
+    </div>
+
+    <nav class="admin-nav">
+
+      <p class="admin-nav-label">MENU UTAMA</p>
+
+      <button type="button" class="active" data-admin-tab="dashboard">
+        <span class="material-symbols-outlined">dashboard</span>
+        Dashboard
+      </button>
+
+      <button type="button" data-admin-tab="siswa">
+        <span class="material-symbols-outlined">groups</span>
+        Data Siswa
+      </button>
+
+      <button type="button" data-admin-tab="absensi">
+        <span class="material-symbols-outlined">calendar_month</span>
+        Absensi
+      </button>
+
+      <button type="button" data-admin-tab="catatan">
+        <span class="material-symbols-outlined">edit_note</span>
+        Catatan
+      </button>
+
+      <button type="button" data-admin-tab="izin">
+        <span class="material-symbols-outlined">assignment_turned_in</span>
+        Pengajuan Izin
+      </button>
+
+      <button type="button" data-admin-tab="pengaturan">
+        <span class="material-symbols-outlined">settings</span>
+        Settings
+      </button>
+
+    </nav>
+
+    <div class="admin-logout">
+      <button type="button" onclick="logoutAdmin()">
+        <span class="material-symbols-outlined">logout</span>
+        Keluar dari Admin
+      </button>
+    </div>
+
+  </aside>
+
+  <!-- MAIN -->
+  <div class="admin-main">
+
+    <header class="admin-topbar">
+      <div>
+        <h2>Panel Administrator</h2>
+        <p>Sistem Informasi Monitoring Siswa PKL</p>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-emerald-700">
+          account_circle
+        </span>
+        <span class="text-xs font-semibold">Admin</span>
+      </div>
     </header>
 
-    <main class="w-full max-w-6xl mx-auto p-4 flex flex-col gap-5">
-      <section>
-        <h2 class="text-2xl font-bold">Dashboard Admin</h2>
-        <p class="text-sm text-light-on-surface-variant">Kelola data peserta PKL RSUD Prof. Dr. Margono Soekarjo.</p>
-      </section>
+    <main class="admin-content">
 
-      <nav aria-label="Menu admin" class="grid grid-cols-2 sm:grid-cols-5 gap-2">
-        <button type="button" data-admin-view="dashboard" class="admin-menu active">Dashboard</button>
-        <button type="button" data-admin-view="siswa" class="admin-menu">Data Siswa</button>
-        <button type="button" data-admin-view="absensi" class="admin-menu">Absensi</button>
-        <button type="button" data-admin-view="catatan" class="admin-menu">Catatan</button>
-        <button type="button" data-admin-view="izin" class="admin-menu">Pengajuan Izin</button>
-      </nav>
+      <!-- DASHBOARD ADMIN: bagian ini saja yang diperbarui -->
+      <section class="admin-panel active" data-admin-panel="dashboard">
 
-      <section data-admin-section="dashboard">
-        <h3 class="text-lg font-bold mb-3">Ringkasan Data</h3>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-          <div class="p-4 rounded-lg border bg-white"><p class="text-sm">Total Siswa</p><p id="stat-total" class="text-3xl font-bold">0</p></div>
-          <div class="p-4 rounded-lg border bg-white"><p class="text-sm">Hadir Hari Ini</p><p id="stat-hadir" class="text-3xl font-bold">0</p></div>
-          <div class="p-4 rounded-lg border bg-white"><p class="text-sm">Catatan Menunggu</p><p id="stat-catatan" class="text-3xl font-bold">0</p></div>
-          <div class="p-4 rounded-lg border bg-white"><p class="text-sm">Izin Menunggu</p><p id="stat-izin" class="text-3xl font-bold">0</p></div>
+        <div class="admin-welcome">
+          <div class="admin-welcome-copy">
+            <span class="admin-eyebrow">PUSAT KENDALI ADMINISTRATOR</span>
+            <h2>Dashboard Admin</h2>
+            <p>Selamat datang di SIMPEL PKL. Pantau pendaftaran, peserta, dan aktivitas PKL dalam satu tempat.</p>
+            <button type="button" class="admin-welcome-button" data-admin-tab="pendaftar">
+              <span class="material-symbols-outlined">arrow_forward</span>
+              Kelola Pendaftar
+            </button>
+          </div>
+          <div class="admin-welcome-art" aria-hidden="true">
+            <div class="admin-art-circle admin-art-circle-one"></div>
+            <div class="admin-art-circle admin-art-circle-two"></div>
+            <span class="material-symbols-outlined">space_dashboard</span>
+            <small>SIMPEL PKL</small>
+          </div>
+        </div>
+
+        <div class="admin-dashboard-section-heading">
+          <div>
+            <span class="admin-section-kicker">RINGKASAN SISTEM</span>
+            <h3>Statistik PKL</h3>
+            <p>Ringkasan data yang tercatat pada sistem.</p>
+          </div>
+          <span class="admin-live-label"><i></i> Data sistem</span>
+        </div>
+
+        <div class="admin-stats admin-stats-modern">
+          <div class="admin-card admin-stat-modern admin-stat-blue">
+            <div class="admin-stat-top">
+              <div class="admin-stat-symbol"><span class="material-symbols-outlined">app_registration</span></div>
+              <span class="admin-stat-caption">Pendaftaran</span>
+            </div>
+            <h3 id="admin-total-pendaftar">0</h3>
+            <p>Total Pendaftar</p>
+            <small>Seluruh calon peserta PKL</small>
+          </div>
+
+          <div class="admin-card admin-stat-modern admin-stat-orange">
+            <div class="admin-stat-top">
+              <div class="admin-stat-symbol"><span class="material-symbols-outlined">pending_actions</span></div>
+              <span class="admin-stat-caption">Perlu tindakan</span>
+            </div>
+            <h3 id="admin-menunggu">0</h3>
+            <p>Menunggu Verifikasi</p>
+            <small>Pendaftaran belum diperiksa</small>
+          </div>
+
+          <div class="admin-card admin-stat-modern admin-stat-green">
+            <div class="admin-stat-top">
+              <div class="admin-stat-symbol"><span class="material-symbols-outlined">groups</span></div>
+              <span class="admin-stat-caption">Peserta</span>
+            </div>
+            <h3 id="admin-total-siswa">0</h3>
+            <p>Total Siswa</p>
+            <small>Peserta PKL terdaftar</small>
+          </div>
+
+          <div class="admin-card admin-stat-modern admin-stat-purple">
+            <div class="admin-stat-top">
+              <div class="admin-stat-symbol"><span class="material-symbols-outlined">event_available</span></div>
+              <span class="admin-stat-caption">Kehadiran</span>
+            </div>
+            <h3 id="admin-total-hadir">0</h3>
+            <p>Hadir Hari Ini</p>
+            <small>Jumlah kehadiran hari ini</small>
+          </div>
+        </div>
+
+        <div class="admin-dashboard-columns">
+          <div class="admin-box admin-dashboard-mainbox">
+            <div class="admin-box-title">
+              <div>
+                <span class="admin-section-kicker">AKSES CEPAT</span>
+                <h3>Menu Pengelolaan</h3>
+                <p>Pilih layanan untuk membuka data yang ingin dikelola.</p>
+              </div>
+            </div>
+
+            <div class="admin-shortcuts admin-shortcuts-modern">
+              <button type="button" class="admin-shortcut admin-shortcut-modern" data-admin-tab="siswa">
+                <div class="admin-shortcut-icon bg-emerald-50 text-emerald-600"><span class="material-symbols-outlined">groups</span></div>
+                <div><strong>Data Siswa</strong><small>Lihat biodata peserta PKL</small></div>
+                <span class="material-symbols-outlined admin-shortcut-arrow">arrow_forward</span>
+              </button>
+
+              <button type="button" class="admin-shortcut admin-shortcut-modern" data-admin-tab="absensi">
+                <div class="admin-shortcut-icon bg-blue-50 text-blue-600"><span class="material-symbols-outlined">calendar_month</span></div>
+                <div><strong>Absensi</strong><small>Pantau kehadiran siswa PKL</small></div>
+                <span class="material-symbols-outlined admin-shortcut-arrow">arrow_forward</span>
+              </button>
+
+              <button type="button" class="admin-shortcut admin-shortcut-modern" data-admin-tab="catatan">
+                <div class="admin-shortcut-icon bg-purple-50 text-purple-600"><span class="material-symbols-outlined">edit_note</span></div>
+                <div><strong>Catatan</strong><small>Pantau kegiatan harian siswa</small></div>
+                <span class="material-symbols-outlined admin-shortcut-arrow">arrow_forward</span>
+              </button>
+
+              <button type="button" class="admin-shortcut admin-shortcut-modern" data-admin-tab="izin">
+                <div class="admin-shortcut-icon bg-amber-50 text-amber-600"><span class="material-symbols-outlined">assignment_turned_in</span></div>
+                <div><strong>Pengajuan Izin</strong><small>Periksa pengajuan izin siswa</small></div>
+                <span class="material-symbols-outlined admin-shortcut-arrow">arrow_forward</span>
+              </button>
+
+              <button type="button" class="admin-shortcut admin-shortcut-modern" data-admin-tab="pengaturan">
+                <div class="admin-shortcut-icon bg-slate-100 text-slate-600"><span class="material-symbols-outlined">settings</span></div>
+                <div><strong>Settings</strong><small>Pengaturan akun administrator</small></div>
+                <span class="material-symbols-outlined admin-shortcut-arrow">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+
+          <aside class="admin-box admin-guide-box">
+            <div class="admin-guide-icon"><span class="material-symbols-outlined">tips_and_updates</span></div>
+            <span class="admin-section-kicker">PANDUAN ADMIN</span>
+            <h3>Alur pengelolaan PKL</h3>
+            <p>Gunakan urutan berikut untuk mengelola data peserta dengan lebih teratur.</p>
+            <ol class="admin-workflow">
+              <li><span>01</span><div><strong>Periksa data siswa</strong><small>Lihat biodata peserta PKL.</small></div></li>
+              <li><span>02</span><div><strong>Pantau absensi</strong><small>Periksa kehadiran harian siswa.</small></div></li>
+              <li><span>03</span><div><strong>Tinjau catatan</strong><small>Pantau kegiatan selama PKL.</small></div></li>
+              <li><span>04</span><div><strong>Proses pengajuan izin</strong><small>Periksa izin atau sakit dari siswa.</small></div></li>
+            </ol>
+          </aside>
         </div>
       </section>
 
-      <section data-admin-section="siswa" class="hidden">
-        <h3 class="text-lg font-bold mb-3">Data Siswa PKL</h3>
-        <div class="overflow-x-auto rounded-lg border bg-white"><table class="w-full text-sm text-left">
-          <thead class="bg-light-surface-container-low"><tr><th class="p-3">NIS</th><th class="p-3">Nama</th><th class="p-3">Asal Sekolah</th><th class="p-3">Jurusan</th><th class="p-3">No. HP</th><th class="p-3">Unit</th><th class="p-3">Tanggal Mulai</th></tr></thead>
-          <tbody id="admin-siswa-body"></tbody>
-        </table></div>
+      <!-- DATA PENDAFTAR -->
+      <section class="admin-panel" data-admin-panel="pendaftar">
+
+        <div class="admin-heading">
+          <h2>Data Pendaftar</h2>
+          <p>Informasi seluruh calon peserta Praktik Kerja Lapangan.</p>
+        </div>
+
+        <div class="admin-box">
+
+          <div class="admin-box-title">
+            <div>
+              <h3>Daftar Pendaftar PKL</h3>
+              <p>Data calon peserta yang telah melakukan registrasi.</p>
+            </div>
+
+            <input type="search" id="cari-pendaftar"
+              class="admin-search" placeholder="Cari nama atau NISN...">
+          </div>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Nama Lengkap</th>
+                  <th>NISN</th>
+                  <th>Asal Sekolah</th>
+                  <th>Jurusan</th>
+                  <th>No. HP</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="admin-pendaftar-body">
+                <tr><td colspan="7" class="admin-empty">Data pendaftar belum dimuat.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
       </section>
 
-      <section data-admin-section="absensi" class="hidden">
-        <h3 class="text-lg font-bold mb-3">Rekap Absensi</h3>
-        <div class="overflow-x-auto rounded-lg border bg-white"><table class="w-full text-sm text-left">
-          <thead class="bg-light-surface-container-low"><tr><th class="p-3">Nama</th><th class="p-3">Tanggal</th><th class="p-3">Jam Masuk</th><th class="p-3">Jam Keluar</th><th class="p-3">Status</th></tr></thead>
-          <tbody id="admin-absensi-body"></tbody>
-        </table></div>
+      <!-- VERIFIKASI -->
+      <section class="admin-panel" data-admin-panel="verifikasi">
+
+        <div class="admin-heading">
+          <h2>Verifikasi Pendaftar</h2>
+          <p>Periksa kelengkapan dan status pendaftaran calon peserta PKL.</p>
+        </div>
+
+        <div class="admin-box">
+
+          <div class="admin-box-title">
+            <div>
+              <h3>Pemeriksaan Pendaftaran</h3>
+              <p>Kelola keputusan penerimaan calon peserta.</p>
+            </div>
+
+            <input type="search" id="cari-verifikasi"
+              class="admin-search" placeholder="Cari pendaftar...">
+          </div>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Nama</th>
+                  <th>Sekolah</th>
+                  <th>Jurusan</th>
+                  <th>Tanggal Daftar</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="admin-verifikasi-body">
+                <tr><td colspan="7" class="admin-empty">Data verifikasi belum dimuat.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
       </section>
 
-      <section data-admin-section="catatan" class="hidden">
-        <h3 class="text-lg font-bold mb-3">Verifikasi Catatan Kegiatan</h3>
-        <div class="overflow-x-auto rounded-lg border bg-white"><table class="w-full text-sm text-left">
-          <thead class="bg-light-surface-container-low"><tr><th class="p-3">Nama</th><th class="p-3">Tanggal</th><th class="p-3">Kegiatan</th><th class="p-3">Jam</th><th class="p-3">Status</th><th class="p-3">Aksi</th></tr></thead>
-          <tbody id="admin-catatan-body"></tbody>
-        </table></div>
+      <!-- DATA SISWA -->
+      <section class="admin-panel" data-admin-panel="siswa">
+
+        <div class="admin-heading">
+          <h2>Data Siswa</h2>
+          <p>Kelola seluruh peserta PKL yang telah diterima.</p>
+        </div>
+
+        <div class="admin-box">
+
+          <div class="admin-box-title">
+            <div>
+              <h3>Daftar Siswa PKL</h3>
+              <p>Informasi identitas dan penempatan peserta.</p>
+            </div>
+
+            <input type="search" id="cari-siswa"
+              class="admin-search" placeholder="Cari nama atau NIS...">
+          </div>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Nama</th>
+                  <th>NIS</th>
+                  <th>Asal Sekolah</th>
+                  <th>Jurusan</th>
+                  <th>Unit</th>
+                  <th>Tanggal Mulai</th>
+                  <th>Tanggal Selesai</th>
+                </tr>
+              </thead>
+              <tbody id="admin-siswa-body">
+                <tr><td colspan="8" class="admin-empty">Data siswa belum dimuat.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
       </section>
 
-      <section data-admin-section="izin" class="hidden">
-        <h3 class="text-lg font-bold mb-3">Verifikasi Pengajuan Izin</h3>
-        <div class="overflow-x-auto rounded-lg border bg-white"><table class="w-full text-sm text-left">
-          <thead class="bg-light-surface-container-low"><tr><th class="p-3">Nama</th><th class="p-3">Jenis Izin</th><th class="p-3">Mulai</th><th class="p-3">Selesai</th><th class="p-3">Status</th><th class="p-3">Aksi</th></tr></thead>
-          <tbody id="admin-izin-body"></tbody>
-        </table></div>
+      <!-- MONITORING -->
+      <section class="admin-panel" data-admin-panel="absensi">
+        <div class="admin-heading">
+          <h2>Absensi Siswa</h2>
+          <p>Pantau kehadiran harian seluruh peserta PKL.</p>
+        </div>
+        <div class="admin-box">
+          <div class="admin-box-title">
+            <div>
+              <h3>Monitoring Absensi</h3>
+              <p>Rekap kehadiran harian peserta PKL.</p>
+            </div>
+          </div>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Nama Siswa</th>
+                  <th>Tanggal</th>
+                  <th>Jam Masuk</th>
+                  <th>Jam Pulang</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="admin-monitoring-absensi">
+                <tr><td colspan="6" class="admin-empty">Data absensi belum dimuat.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </section>
+
+      <section class="admin-panel" data-admin-panel="catatan">
+        <div class="admin-heading">
+          <h2>Catatan Kegiatan</h2>
+          <p>Pantau aktivitas dan catatan harian siswa selama PKL.</p>
+        </div>
+        <div class="admin-box">
+          <div class="admin-box-title">
+            <div>
+              <h3>Monitoring Catatan Kegiatan</h3>
+              <p>Aktivitas harian siswa selama PKL.</p>
+            </div>
+          </div>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Nama Siswa</th>
+                  <th>Tanggal</th>
+                  <th>Kegiatan</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="admin-monitoring-catatan">
+                <tr><td colspan="5" class="admin-empty">Data kegiatan belum dimuat.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-panel" data-admin-panel="izin">
+        <div class="admin-heading">
+          <h2>Pengajuan Izin</h2>
+          <p>Daftar pengajuan izin atau sakit dari siswa PKL.</p>
+        </div>
+        <div class="admin-box">
+          <div class="admin-box-title">
+            <div>
+              <h3>Daftar Pengajuan Izin</h3>
+              <p>Pengajuan izin siswa akan ditampilkan pada bagian ini.</p>
+            </div>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr><th>No</th><th>Nama Siswa</th><th>Tanggal</th><th>Jenis Pengajuan</th><th>Keterangan</th><th>Status</th><th>Aksi</th></tr>
+              </thead>
+              <tbody id="admin-pengajuan-izin">
+                <tr><td colspan="7" class="admin-empty">Data pengajuan izin belum dimuat. Hubungkan bagian ini ke API pengajuan izin untuk menampilkan data sebenarnya.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS ADMIN -->
+      <section class="admin-panel" data-admin-panel="pengaturan">
+        <div class="admin-heading">
+          <h2>Settings</h2>
+          <p>Pengaturan akun dan preferensi administrator SIMPEL PKL.</p>
+        </div>
+
+        <div class="admin-settings-grid">
+          <div class="admin-box admin-settings-profile">
+            <div class="admin-box-title">
+              <div>
+                <h3>Profil Administrator</h3>
+                <p>Informasi akun yang sedang digunakan.</p>
+              </div>
+              <span class="material-symbols-outlined admin-settings-title-icon">account_circle</span>
+            </div>
+            <div class="admin-settings-avatar">
+              <span class="material-symbols-outlined">admin_panel_settings</span>
+              <div>
+                <strong id="settings-admin-name">Administrator</strong>
+                <small>Administrator SIMPEL PKL</small>
+              </div>
+            </div>
+            <div class="admin-settings-info">
+              <div><span>Nama akun</span><strong id="settings-admin-name-detail">Administrator</strong></div>
+              <div><span>Hak akses</span><strong>Administrator</strong></div>
+              <div><span>Aplikasi</span><strong>SIMPEL PKL</strong></div>
+            </div>
+            <p class="admin-settings-note">Nama akun mengikuti sesi login administrator. Perubahan profil perlu dilakukan melalui pengelolaan akun di backend.</p>
+          </div>
+
+          <div class="admin-box">
+            <div class="admin-box-title">
+              <div>
+                <h3>Keamanan Akun</h3>
+                <p>Informasi untuk menjaga keamanan akses administrator.</p>
+              </div>
+              <span class="material-symbols-outlined admin-settings-title-icon">shield_lock</span>
+            </div>
+            <div class="admin-security-item">
+              <span class="admin-settings-mini-icon"><span class="material-symbols-outlined">lock</span></span>
+              <div><strong>Kata sandi</strong><small>Jaga kerahasiaan kata sandi dan jangan membagikannya.</small></div>
+            </div>
+            <div class="admin-security-item">
+              <span class="admin-settings-mini-icon"><span class="material-symbols-outlined">logout</span></span>
+              <div><strong>Keluar setelah selesai</strong><small>Gunakan tombol Keluar dari Admin saat selesai mengelola sistem.</small></div>
+            </div>
+            <div class="admin-security-item">
+              <span class="admin-settings-mini-icon"><span class="material-symbols-outlined">admin_panel_settings</span></span>
+              <div><strong>Akses administrator</strong><small>Pastikan akun administrator hanya digunakan oleh petugas berwenang.</small></div>
+            </div>
+          </div>
+
+          <div class="admin-box admin-settings-wide">
+            <div class="admin-box-title">
+              <div>
+                <h3>Preferensi Tampilan</h3>
+                <p>Pengaturan tampilan halaman administrator.</p>
+              </div>
+              <span class="material-symbols-outlined admin-settings-title-icon">tune</span>
+            </div>
+            <div class="admin-preference-row">
+              <div>
+                <strong>Tampilan ringkas</strong>
+                <small>Gunakan tampilan dashboard yang lebih padat.</small>
+              </div>
+              <label class="admin-switch">
+                <input type="checkbox" id="admin-compact-mode">
+                <span></span>
+              </label>
+            </div>
+            <div class="admin-preference-row">
+              <div>
+                <strong>Pengingat visual</strong>
+                <small>Tampilkan penanda pada bagian yang perlu diperiksa.</small>
+              </div>
+              <label class="admin-switch">
+                <input type="checkbox" id="admin-visual-reminder" checked>
+                <span></span>
+              </label>
+            </div>
+            <p class="admin-settings-note">Preferensi ini hanya mengubah tampilan di browser saat ini. Pengaturan akun dan kata sandi tidak diubah dari halaman ini.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- REKAP -->
+      <section class="admin-panel" data-admin-panel="rekap">
+
+        <div class="admin-heading">
+          <h2>Rekap Data</h2>
+          <p>Ringkasan informasi dan laporan kegiatan PKL.</p>
+        </div>
+
+        <div class="admin-recap-grid mb-5">
+
+          <div class="admin-recap-item">
+            <p>Total Pendaftar</p>
+            <strong id="rekap-total-pendaftar">0</strong>
+          </div>
+
+          <div class="admin-recap-item">
+            <p>Total Siswa</p>
+            <strong id="rekap-total-siswa">0</strong>
+          </div>
+
+          <div class="admin-recap-item">
+            <p>Total Kehadiran</p>
+            <strong id="rekap-total-hadir">0</strong>
+          </div>
+
+        </div>
+
+        <div class="admin-box">
+
+          <div class="admin-box-title">
+            <div>
+              <h3>Laporan Data PKL</h3>
+              <p>Kelola dan cetak ringkasan data peserta PKL.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+
+            <button type="button" id="btn-rekap-excel" class="admin-btn">
+              <span class="material-symbols-outlined text-sm align-middle">table_view</span>
+              Export Excel
+            </button>
+
+            <button type="button" id="btn-rekap-cetak"
+              class="admin-btn bg-slate-700">
+              <span class="material-symbols-outlined text-sm align-middle">print</span>
+              Cetak Laporan
+            </button>
+
+          </div>
+
+        </div>
+
+      </section>
+
     </main>
+
   </div>
+</div>
+
+<script>
+(function () {
+  const root = document.querySelector('[data-screen="admin"]');
+  if (!root || root.dataset.adminInitialized === 'true') return;
+
+  root.dataset.adminInitialized = 'true';
+
+  const tabs = root.querySelectorAll('[data-admin-tab]');
+  const panels = root.querySelectorAll('[data-admin-panel]');
+
+  function bukaMenu(menu) {
+    panels.forEach(panel => {
+      panel.classList.toggle(
+        'active',
+        panel.dataset.adminPanel === menu
+      );
+    });
+
+    tabs.forEach(tab => {
+      tab.classList.toggle(
+        'active',
+        tab.dataset.adminTab === menu
+      );
+    });
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', function () {
+      bukaMenu(this.dataset.adminTab);
+    });
+  });
+
+  // Tampilkan nama administrator dari sessionStorage
+  const nama = sessionStorage.getItem('namaSiswa');
+
+  if (nama) {
+    root.querySelectorAll('#admin-nama, #settings-admin-name, #settings-admin-name-detail').forEach(el => {
+      el.textContent = nama;
+    });
+  }
+
+  // Fungsi pencarian tabel
+  const pencarian = [
+    ['cari-pendaftar', 'admin-pendaftar-body'],
+    ['cari-verifikasi', 'admin-verifikasi-body'],
+    ['cari-siswa', 'admin-siswa-body']
+  ];
+
+  pencarian.forEach(([inputId, bodyId]) => {
+    const input = root.querySelector('#' + inputId);
+    const body = root.querySelector('#' + bodyId);
+
+    if (!input || !body) return;
+
+    input.addEventListener('input', function () {
+      const keyword = this.value.toLowerCase();
+
+      body.querySelectorAll('tr').forEach(row => {
+        row.style.display =
+          row.textContent.toLowerCase().includes(keyword)
+            ? ''
+            : 'none';
+      });
+    });
+  });
+
+  // Tombol cetak
+  const cetak = root.querySelector('#btn-rekap-cetak');
+
+  if (cetak) {
+    cetak.addEventListener('click', function () {
+      window.print();
+    });
+  }
+
+})();
+</script>
+
 </section>
+
 
 <script src="login.js"></script>
 
@@ -1667,5 +2962,29 @@
 <script src="admin.js"></script>
 <script src="notifikasi.js"></script>
 
+<div id="popup-absen-sudah" class="hidden fixed inset-0 z-[99999] flex items-center justify-center bg-black/50 p-5">
+    <div class="w-full max-w-sm rounded-3xl bg-white p-7 text-center shadow-2xl">
+
+        <div class="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-green-100">
+            <span class="material-symbols-outlined text-5xl text-green-600">
+                check_circle
+            </span>
+        </div>
+
+        <h2 class="mb-2 text-xl font-bold text-gray-800">
+            Absensi Sudah Berhasil!
+        </h2>
+
+        <p class="mb-6 text-sm text-gray-500">
+            Kamu sudah melakukan absen masuk hari ini.
+        </p>
+
+        <button onclick="tutupPopupAbsenSudah()"
+            class="w-full rounded-xl bg-green-600 py-3 font-bold text-white hover:bg-green-700">
+            Berhasil
+        </button>
+
+    </div>
+</div>
 </body>
-</html> 
+</html>
