@@ -1,4 +1,3 @@
-
 /* ========================================
    LOGIN SISWA SIMPEL PKL
    Menghubungkan login ke PHP
@@ -202,7 +201,7 @@ if (loginForm) {
         submitButton.textContent = 'Memeriksa...';
       }
 
-      // Mengirim username dan password ke PHP
+      // Mengirim username/email dan password ke PHP
       const response = await fetch('api/login.php', {
         method: 'POST',
         credentials: 'same-origin',
@@ -224,32 +223,20 @@ if (loginForm) {
         );
       }
 
-      // Menyimpan nama akun
-sessionStorage.setItem(
-  'namaSiswa',
-  hasil.data.nama || ''
-);
+      // Menyimpan nama akun & role
+      sessionStorage.setItem('namaSiswa', hasil.data.nama || '');
+      sessionStorage.setItem('role', hasil.data.role || '');
 
-// Menyimpan jenis akun
-sessionStorage.setItem(
-  'role',
-  hasil.data.role || ''
-);
-
-// Mengarahkan sesuai jenis akun
-if (hasil.data.role === 'admin') {
-
-  window.location.hash = '#admin';
-
-} else if (hasil.data.role === 'siswa') {
-
-  window.location.hash = '#dashboard';
-
-} else {
-
-  showLoginError('Jenis akun tidak dikenali.');
-
-}
+      // Mengarahkan sesuai jenis akun di SPA hash (#admin / #dashboard)
+      if (hasil.data.role === 'admin') {
+        window.location.hash = '#admin';
+      } else if (hasil.data.role === 'siswa') {
+        window.location.hash = '#dashboard';
+      } else if (hasil.data.redirect) {
+        window.location.href = hasil.data.redirect;
+      } else {
+        showLoginError('Jenis akun tidak dikenali.');
+      }
 
     } catch (error) {
 

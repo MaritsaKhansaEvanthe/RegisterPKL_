@@ -68,7 +68,7 @@ try {
 
         responseJSON(true, "Login admin berhasil!", [
             "role"     => "admin",
-            "redirect" => "admin.html", // ganti jika halaman admin kamu pakai nama/ekstensi lain
+            "redirect" => "index.html#admin",
             "id_admin" => (int) $admin["IdAdmin"],
             "nama"     => $admin["Nama"],
             "username" => $admin["Username"],
@@ -128,7 +128,7 @@ try {
 
     responseJSON(true, "Login berhasil!", [
         "role"     => "siswa",
-        "redirect" => "index.html", // ganti jika dashboard user kamu pakai nama lain
+        "redirect" => "index.html#dashboard",
         "id_siswa" => (int) $akun["IdSiswa"],
         "nama"     => $akun["Nama"],
         "username" => $akun["Username"]
